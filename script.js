@@ -1487,13 +1487,21 @@ function showResult() {
         let winnerKey = currentTest.defaultResult || resultKeys.at(0);
         let maxPoints = 0;
 
-        for (const [key, total] of Object.entries(scores)) {
+                for (const [key, total] of Object.entries(scores)) {
             if (total > maxPoints) {
                 maxPoints = total;
                 winnerKey = key;
             }
         }
+
+        if (currentTest.results.win && currentTest.results.fail) {
+            winnerKey = (correctAnswers / currentTest.questions.length) >= 0.8 ? "win" : "fail";
+        } else if (currentTest.results.zoom && currentTest.results.normis) {
+            winnerKey = (correctAnswers / currentTest.questions.length) >= 0.7 ? "zoom" : "normis";
+        }
+
         const winner = currentTest.results[winnerKey];
+
         resultHeading = winner.name;
         resultDesc = winner.desc;
         resultImage = winner.image || "";
