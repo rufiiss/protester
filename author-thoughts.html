@@ -535,40 +535,35 @@
             }
         }
 
-        async function sendReaction(thoughtId, emoji, btnEl) {
-            if (btnEl) btnEl.disabled = true;
-            try {
-                const res = await fetch(DB_URL + "/rest/v1/thought_comments", {
-                    method: "POST",
-                    headers: {
-                        "apikey": DB_KEY,
-                        "Authorization": "Bearer " + DB_KEY,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify({
-                        thought_id: Number(thoughtId) || thoughtId,
-                        visitor_id: getVisitorUid(),
-                        user_name: getSavedUserName() || "Гость",
-                        emoji: emoji
-                    })
-                });
-                if (!res.ok) {
-                    const err = await res.text();
-                    throw new Error(err);
+                function setReplyTo(thoughtId, commentId, authorName, rootId) {
+            const parentInput = document.getElementById(`reply-parent-${thoughtId}`);
+            const banner = document.getElementById(`reply-banner-${thoughtId}`);
+            const targetEl = document.getElementById(`reply-target-${thoughtId}`);
+            const textInput = document.getElementById(`comment-input-${thoughtId}`);
+
+            if (parentInput) parentInput.value = rootId || commentId;
+            if (targetEl) targetEl.textContent = authorName;
+            if (banner) banner.style.display = "flex";
+            if (textInput) {
+                if (!textInput.value.startsWith(`@${authorName}`)) {
+                    textInput.value = `@${authorName}, `;
                 }
-                await loadThoughts();
-            } catch (e) {
-                console.error("Ошибка реакции:", e);
-                alert("Не удалось поставить реакцию.");
-                if (btnEl) btnEl.disabled = false;
+                textInput.focus();
             }
+        }
+
+        function cancelReply(thoughtId) {
+            const parentInput = document.getElementById(`reply-parent-${thoughtId}`);
+            const banner = document.getElementById(`reply-banner-${thoughtId}`);
+            if (parentInput) parentInput.value = "";
+            if (banner) banner.style.display = "none";
         }
 
         async function sendComment(thoughtId) {
             const nameInput = document.getElementById(`name-input-${thoughtId}`);
             const textInput = document.getElementById(`comment-input-${thoughtId}`);
             const fileInput = document.getElementById(`file-input-${thoughtId}`);
+            const parentInput = document.getElementById(`reply-parent-${thoughtId}`);
             const sendBtn = document.getElementById(`send-btn-${thoughtId}`);
 
             const text = textInput.value.trim();
@@ -576,6 +571,9 @@
 
             const userName = nameInput.value.trim() || "Аноним";
             saveUserName(userName);
+
+            const rawParentId = parentInput ? parentInput.value.trim() : "";
+            const parentId = rawParentId ? (Number(rawParentId) || rawParentId) : null;
 
             sendBtn.disabled = true;
             sendBtn.textContent = "...";
@@ -599,7 +597,8 @@
                         visitor_id: getVisitorUid(),
                         user_name: userName,
                         message: text,
-                        file_url: uploadedFileUrl
+                        file_url: uploadedFileUrl,
+                        parent_id: parentId
                     })
                 });
 
@@ -609,6 +608,7 @@
                 }
 
                 textInput.value = "";
+                cancelReply(thoughtId);
                 if (fileInput) fileInput.value = "";
                 const fileLabel = document.getElementById(`file-label-${thoughtId}`);
                 if (fileLabel) fileLabel.textContent = "📎 Файл";
@@ -632,16 +632,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", loadThoughts);
-    </script>
-    <script>
-    // Проверяем сохраненную тему в localStorage еще до загрузки DOM
-    (function() {
-        const savedTheme = localStorage.getItem('theme');
-        // Если сохранена темная или (если ничего не сохранено) у пользователя темная тема в системе
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
-        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-            document.documentElement.classList.add('dark-theme');
+
         }
     })();
 </script>
