@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Антистресс — ProTestEr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="random.css">
+    <link rel="stylesheet" href="antistress.css">
+    <link rel="stylesheet" href="vibes.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
+
+    <link rel="icon" type="image/png" href="image/Без названия.jpg">
+</head>
+<body>
+    <header>
+    <div class="header-top-row">
+        <p style="font-size: 30px; margin: 0;">
+            <a href="index.html" style="text-decoration: none; color: inherit;"><b>ProTestEr</b></a>
+        </p>
+        
+        <!-- Плеер находится ровно напротив названия сайта -->
+        <div class="track-player" id="track-player-widget">
+            <div class="track-selector-wrap">
+                <button id="track-dropdown-btn" class="track-select-btn" title="Выбрать трек">
+                    🎵 <span id="track-name">Загрузка...</span> ▾
+                </button>
+                <ul id="track-list-dropdown" class="track-dropdown-menu" style="display: none;"></ul>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <button id="music-toggle-btn" class="music-btn">▶ Включить</button>
+                <button id="music-stop-btn" class="music-btn stop-btn" title="Остановить и сбросить">⏹ Стоп</button>
+                <button id="music-next-btn" class="music-btn" title="Следующий трек">⏭</button>
+            </div>
+            <audio id="daily-track"></audio>
+        </div>
+    </div>
+    <hr>
+    <nav class="main-nav">
+            <a href="index.html" class="nav-tab">🧠 Тесты</a>
+            <a href="random.html" class="nav-tab">🎲 Случайная случайность</a>
+            <a href="antistress.html" class="nav-tab active">🎈 Антистресс</a>
+            <a href="scream.html" class="nav-tab">📢 Стена крика</a>
+            <a href="probe.html" class="nav-tab">🕵️ Пробей себя</a>
+            <a href="useful.html" class="nav-tab">🧰 Полезное</a>
+            <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
+            <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+        </nav>
+</header>
+
+    <main class="main-content random-page">
+        <h1>🎈 Зона антистресса</h1>
+        <p style="color: #444; margin-top: -10px; font-size: 17px;">Включи звук и выплесни весь негатив: от пупырки и шредера до битвы в очереди поликлиники.</p>
+
+        <div class="random-grid">
+
+            <!-- МИНИ-ИГРА 1: НАЙДИ ПАРУ -->
+            <div class="random-card" id="game-memory">
+                <div class="card-header" style="background-color: rgb(97, 60, 190); display: flex; justify-content: space-between; align-items: center;">
+                    <p>🧩 МИНИ-ИГРА: НАЙДИ ПАРУ</p>
+                    <span id="mem-moves" style="font-size: 14px; background: rgba(0,0,0,0.25); padding: 4px 10px;">Ходов: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <div class="bubble-stats-bar">
+                        <span id="mem-found">Найдено пар: 0 / 8</span>
+                        <span id="mem-best">🏆 Рекорд: —</span>
+                    </div>
+                    <div id="mem-grid" class="gm-mem-grid"></div>
+                    <p id="mem-msg" class="gm-msg">Переворачивай карточки и ищи одинаковые. Без таймера и спешки.</p>
+                    <button class="quiz-btn" onclick="memStart()">Перемешать заново</button>
+                </div>
+            </div>
+
+            <!-- МИНИ-ИГРА 2: ПРОГОНИ ТРЕВОГИ -->
+            <div class="random-card" id="game-worry">
+                <div class="card-header" style="background-color: rgb(196, 90, 0); display: flex; justify-content: space-between; align-items: center;">
+                    <p>🔨 МИНИ-ИГРА: ПРОГОНИ ТРЕВОГИ</p>
+                    <span id="wh-score" style="font-size: 14px; background: rgba(0,0,0,0.25); padding: 4px 10px;">Прогнано: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <div class="bubble-stats-bar">
+                        <span id="wh-time">⏱️ 30 сек</span>
+                        <span id="wh-best">🏆 Рекорд: —</span>
+                    </div>
+                    <div id="wh-grid" class="gm-wh-grid"></div>
+                    <p id="wh-msg" class="gm-msg">Жми на тревожные мысли, пока они не спрятались. Промахи не считаются.</p>
+                    <button class="quiz-btn" id="wh-start" onclick="whStart()">▶ Начать (30 сек)</button>
+                </div>
+            </div>
+
+            
+            <!-- БЛОК 1: ПУПЫРЧАТАЯ ПЛЁНКА НА СКОРОСТЬ -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(32, 138, 102); display: flex; justify-content: space-between; align-items: center;">
+                    <p> ПУПЫРЧАТАЯ ПЛЁНКА НА СКОРОСТЬ</p>
+                    <span id="pop-counter" style="font-size: 14px; background: rgba(0,0,0,0.25); padding: 4px 10px;">Лопнуто: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <div class="bubble-stats-bar">
+                        <span id="bubble-timer">⏱️ Время: 0.0 сек</span>
+                        <span id="bubble-record">🏆 Лучший рекорд: —</span>
+                    </div>
+                    <div id="bubble-grid" class="bubble-grid"></div>
+                    <button class="quiz-btn" onclick="resetBubbles()"> Надуть новый лист плёнки</button>
+                </div>
+            </div>
+
+            <!-- БЛОК 2: РАЗБЕЙ МОНИТОР -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(206, 0, 0); display: flex; justify-content: space-between; align-items: center;">
+                    <p> АНТИСТРЕСС-ИГРА: РАЗБЕЙ МОНИТОР</p>
+                    <span id="smash-counter" style="font-size: 14px; background: rgba(0,0,0,0.25); padding: 4px 10px;">Разбито: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <div class="hp-bar-wrap">
+                        <div id="monitor-hp-fill" class="hp-bar-fill"></div>
+                        <span id="monitor-hp-text" class="hp-bar-text">Прочность: 100%</span>
+                    </div>
+
+                    <div id="smash-arena" class="smash-arena" onclick="hitMonitor(event)">
+                        <div id="monitor-body" class="monitor-box">
+                            <div id="monitor-screen" class="monitor-screen">
+                                <p id="monitor-msg" class="monitor-msg">«Срочно сделай правки к утру!»</p>
+                                <svg id="cracks-svg" class="cracks-overlay" viewBox="0 0 400 240"></svg>
+                            </div>
+                            <div class="monitor-stand"></div>
+                        </div>
+                    </div>
+
+                    <button class="fb-btn proposal-btn" onclick="spawnNewMonitor()"> Поставить новый монитор</button>
+                </div>
+            </div>
+
+            <!-- БЛОК 3: УВЕЛИЧЕННЫЙ ШРЕДЕР -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(5, 5, 107); display: flex; justify-content: space-between; align-items: center;">
+                    <p> МОЩНЫЙ ШРЕДЕР ДЛЯ ПРОБЛЕМ И ОБИД</p>
+                    <span id="shred-counter" style="font-size: 14px; background: rgba(0,0,0,0.35); padding: 4px 10px;">Уничтожено: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <div class="shredder-stage">
+                        <div id="paper-sheet" class="paper-sheet">
+                            <div class="paper-lines"></div>
+                            <input type="text" id="problem-input" class="paper-input" maxlength="80" placeholder="Напиши проблему (например: понедельник)...">
+                            <div class="paper-lines"></div>
+                        </div>
+
+                        <div id="shredder-machine" class="shredder-machine">
+                            <div class="shredder-slot"></div>
+                            <span style="font-family: monospace; font-size: 13px; color: #ff4d4d; letter-spacing: 2px;">● HEAVY DUTY SHREDDER 5000 ●</span>
+                        </div>
+
+                        <div id="shredder-strips" class="shredder-strips-out"></div>
+                    </div>
+
+                    <button id="shred-btn" class="fb-btn review-btn" onclick="shredProblem()"> Засунуть в шредер</button>
+                </div>
+            </div>
+
+            <!-- БЛОК 4: КОМПЛЕКСНЫЙ АНТИСТРЕСС-ПУЛЬТ -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(123, 14, 138);">
+                    <p> АНТИСТРЕСС-ПУЛЬТ (5 В 1)</p>
+                </div>
+                <div class="random-card-body">
+                    <div class="fidget-board">
+                        <!-- 1. Бесполезная коробка -->
+                        <div class="fidget-cell">
+                            <span class="fidget-title"> Вредный тумблер</span>
+                            <p id="box-mood-text" style="font-size: 13px; color: #444; min-height: 32px;">Не нажимай на него!</p>
+                            <div id="switch-track" class="switch-track" onclick="toggleUselessBox()">
+                                <div class="switch-knob"></div>
+                            </div>
+                            <div id="robot-paw" class="robot-paw">🦾</div>
+                        </div>
+
+                        <!-- 2. Механическая клавиша -->
+                        <div class="fidget-cell">
+                            <span class="fidget-title"> Механический свитч</span>
+                            <p id="key-counter-text" style="font-size: 13px; color: #444;">Кликов: 0</p>
+                            <button class="mech-keycap" onclick="pressMechKey()">КЛИК</button>
+                        </div>
+
+                        <!-- 3. Турбо-спиннер -->
+                        <div class="fidget-cell">
+                            <span class="fidget-title"> Турбо-спиннер</span>
+                            <p id="spinner-speed-text" style="font-size: 13px; color: #444;">Скорость: 0 об/мин</p>
+                            <div id="spinner-toy" class="spinner-toy" onclick="boostSpinner()">☢️</div>
+                        </div>
+
+                        <!-- 4. Шар дыхания -->
+                        <div class="fidget-cell">
+                            <span class="fidget-title"> Дыхание дзена</span>
+                            <p id="breath-guide" style="font-size: 13px; color: #444;">Вдох 4с — Выдох 4с</p>
+                            <div class="breath-orb"></div>
+                        </div>
+
+                        <!-- 5. Неоновая доска -->
+                        <div class="fidget-cell wide-cell">
+                            <span class="fidget-title"> Неоновый экран (поводи мышкой или пальцем)</span>
+                            <canvas id="neon-canvas" class="neon-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 5: ОХОТА С ТАПКОМ (ПРИХЛОПНИ КОМАРА) -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(218, 110, 0); display: flex; justify-content: space-between; align-items: center;">
+                    <p> ОХОТА С ТАПКОМ: ПРИХЛОПНИ ВРЕДИТЕЛЯ</p>
+                    <span id="bug-score" style="font-size: 14px; background: rgba(0,0,0,0.25); padding: 4px 10px;">Прихлопнуто: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <p style="color: #555; font-size: 15px;">Жми на комаров и тараканов, пока они не улетели! Тапок не промахивается.</p>
+                    <div id="bug-arena" class="bug-arena"></div>
+                    <button class="quiz-btn secondary-btn" onclick="clearSplats()"> Отмыть экран от клякс</button>
+                </div>
+            </div>
+            <!-- БЛОК 6: БОКСЁРСКАЯ ГРУША С НАКЛЕЙКАМИ -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(160, 67, 197); display: flex; justify-content: space-between; align-items: center;">
+                    <p> БОКСЁРСКАЯ ГРУША НА ПРУЖИНЕ</p>
+                    <span id="punch-counter" style="font-size: 14px; background: rgba(0,0,0,0.25); padding: 4px 10px;">Ударов: 0</span>
+                </div>
+                <div class="random-card-body">
+                    <div class="bag-target-controls">
+                        <select id="bag-preset" class="bag-select" onchange="updateBagLabel()">
+                            <option value="⏰ БУДИЛЬНИК В 6:00">⏰ Будильник в 6:00</option>
+                            <option value="📅 ПОНЕДЕЛЬНИК">📅 Понедельник</option>
+                            <option value="🔥 ГОРЯЩИЙ ДЕДЛАЙН">🔥 Горящий дедлайн</option>
+                            <option value="💸 ПУСТОЙ КОШЕЛЁК">💸 Пустой кошелёк</option>
+                            <option value="🙄 ЧУЖИЕ СОВЕТЫ">🙄 Чужие непрошеные советы</option>
+                        </select>
+                        <input type="text" id="bag-custom" class="bag-custom-input" maxlength="24" placeholder="Или впиши своё..." oninput="updateBagCustom()">
+                    </div>
+
+                    <div id="bag-arena" class="bag-arena" onclick="punchBag(event)">
+                        <div id="punching-bag" class="punching-bag">
+                            <div class="bag-pillow">
+                                <span id="bag-sticker" class="bag-sticker">⏰ БУДИЛЬНИК В 6:00</span>
+                            </div>
+                            <div class="bag-spring"></div>
+                        </div>
+                        <div class="bag-base"></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-about">
+            <h3>НЕ ЭКЗАМЕН. ТВОЙ ЭКСПЕРИМЕНТ.</h3>
+            <p>ProTestEr — тесты для тех, кому мало «кажется, я знаю». Здесь ошибаться нормально. А узнавать новое — главное.</p>
+        </div>
+    </footer>
+<script src="player.js"></script>
+    <script src="tracker.js"></script>
+    <script>
+        // --- СИНТЕЗАТОР ЗВУКОВ ---
+        function playPopSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(300 + Math.random() * 160, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.055);
+                gain.gain.setValueAtTime(0.35, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.065);
+                setTimeout(() => ctx.close(), 100);
+            } catch (e) {}
+        }
+
+        function playMechClickSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(950, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.035);
+                gain.gain.setValueAtTime(0.4, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.04);
+                setTimeout(() => ctx.close(), 80);
+            } catch (e) {}
+        }
+
+        function playSmashSound(isBroken) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(isBroken ? 105 : 175, now);
+                osc.frequency.exponentialRampToValueAtTime(28, now + 0.22);
+                gain.gain.setValueAtTime(0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(now + 0.24);
+                setTimeout(() => ctx.close(), 300);
+            } catch (e) {}
+        }
+
+        function playShredderSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(92, now);
+                osc.frequency.linearRampToValueAtTime(72, now + 2.6);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 2.65);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(now + 2.65);
+                setTimeout(() => ctx.close(), 2800);
+            } catch (e) {}
+        }
+
+        // --- 1. ПУПЫРКА С СЕКУНДОМЕРОМ ---
+        let poppedTotal = 0;
+        let currentSheetPopped = 0;
+        const BUBBLE_COUNT = 40;
+        let timerInterval = null;
+        let startTime = 0;
+        let isTimerRunning = false;
+
+        const bubbleGrid = document.getElementById("bubble-grid");
+        const popCounterEl = document.getElementById("pop-counter");
+        const timerEl = document.getElementById("bubble-timer");
+        const recordEl = document.getElementById("bubble-record");
+
+        let bestTime = parseFloat(localStorage.getItem("protester_bubble_record")) || null;
+        if (bestTime) recordEl.textContent = "🏆 Лучший рекорд: " + bestTime.toFixed(1) + " сек";
+
+        function createBubbles() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerEl.textContent = "⏱️ Время: 0.0 сек";
+            bubbleGrid.innerHTML = "";
+            currentSheetPopped = 0;
+
+            for (let i = 0; i < BUBBLE_COUNT; i++) {
+                const bubble = document.createElement("div");
+                bubble.className = "bubble";
+                bubble.onclick = () => {
+                    if (!bubble.classList.contains("popped")) {
+                        if (currentSheetPopped === 0 && !isTimerRunning) {
+                            isTimerRunning = true;
+                            startTime = Date.now();
+                            timerInterval = setInterval(() => {
+                                timerEl.textContent = "⏱️ Время: " + ((Date.now() - startTime) / 1000).toFixed(1) + " сек";
+                            }, 100);
+                        }
+                        bubble.classList.add("popped");
+                        playPopSound();
+                        poppedTotal++;
+                        currentSheetPopped++;
+                        popCounterEl.textContent = "Лопнуто: " + poppedTotal;
+
+                        if (currentSheetPopped === BUBBLE_COUNT) {
+                            clearInterval(timerInterval);
+                            isTimerRunning = false;
+                            const finalTime = (Date.now() - startTime) / 1000;
+                            timerEl.textContent = "⏱️ Финиш: " + finalTime.toFixed(1) + " сек!";
+                            if (!bestTime || finalTime < bestTime) {
+                                bestTime = finalTime;
+                                localStorage.setItem("protester_bubble_record", bestTime.toFixed(1));
+                                recordEl.textContent = "🏆 Новый рекорд: " + bestTime.toFixed(1) + " сек!";
+                            }
+                        }
+                    }
+                };
+                bubbleGrid.appendChild(bubble);
+            }
+        }
+        function resetBubbles() { playPopSound(); createBubbles(); }
+        createBubbles();
+
+        // --- 2. РАЗБЕЙ МОНИТОР ---
+        const MAX_MONITOR_HITS = 30;
+        let hitsRemaining = MAX_MONITOR_HITS;
+        let smashedTotal = 0;
+        const annoyingMessages = ["«Срочно сделай правки к утру!»", "«Ошибка 404: нервы не найдены»", "«Понедельник уже завтра!»", "«Обновление Windows: 1%...»"];
+        const hitWords = ["БАМ!", "ХРЯСЬ!", "ТЫДЫЩ!", "КРАШ!", "БА-БАХ!", "ТРЕСК!"];
+
+        function hitMonitor(event) {
+            const monitorBody = document.getElementById("monitor-body");
+            const screenEl = document.getElementById("monitor-screen");
+            const hpFill = document.getElementById("monitor-hp-fill");
+            const hpText = document.getElementById("monitor-hp-text");
+            const cracksSvg = document.getElementById("cracks-svg");
+            const msgEl = document.getElementById("monitor-msg");
+            const arena = document.getElementById("smash-arena");
+
+            if (hitsRemaining <= 0) return;
+            hitsRemaining--;
+            const hpPercent = Math.ceil((hitsRemaining / MAX_MONITOR_HITS) * 100);
+            hpFill.style.width = hpPercent + "%";
+            hpText.textContent = "Прочность: " + hpPercent + "% (ударов: " + hitsRemaining + ")";
+
+            if (hpPercent <= 30 && hpPercent > 0) {
+                screenEl.classList.add("bsod");
+                msgEl.style.color = "white";
+                msgEl.textContent = "💀 CRITICAL_ERROR: СИНИЙ ЭКРАН!";
+            }
+
+            monitorBody.classList.remove("monitor-hit");
+            void monitorBody.offsetWidth;
+            monitorBody.classList.add("monitor-hit");
+
+            const x1 = 40 + Math.random() * 320;
+            const y1 = 30 + Math.random() * 180;
+            const x2 = x1 + (Math.random() - 0.5) * 180;
+            const y2 = y1 + (Math.random() - 0.5) * 140;
+
+            const svgNs = ["http:", "", "www.w3.org", "2000", "svg"].join("/");
+            const line = document.createElementNS(svgNs, "polyline");
+            line.setAttribute("points", x1 + "," + y1 + " " + x2 + "," + y2);
+            line.setAttribute("stroke", "white");
+            line.setAttribute("stroke-width", "2.5");
+            cracksSvg.appendChild(line);
+
+            const rect = arena.getBoundingClientRect();
+            const popup = document.createElement("span");
+popup.className = "hit-float-text";
+popup.textContent = hitWords[Math.floor(Math.random() * hitWords.length)];
+popup.style.left = (event.clientX - rect.left - 30) + "px";
+popup.style.top = (event.clientY - rect.top - 20) + "px";
+arena.appendChild(popup);
+setTimeout(() => popup.remove(), 600);
+if (hitsRemaining === 0) {
+playSmashSound(true);
+screenEl.classList.remove("bsod");
+monitorBody.classList.add("monitor-destroyed");
+msgEl.textContent = "💀 СИСТЕМА УНИЧТОЖЕНА!";
+msgEl.style.color = "rgb(255, 80, 80)";
+smashedTotal++;
+document.getElementById("smash-counter").textContent = "Разбито: " + smashedTotal;
+} else {
+playSmashSound(false);
+}
+}
+function spawnNewMonitor() {
+hitsRemaining = MAX_MONITOR_HITS;
+document.getElementById("monitor-body").classList.remove("monitor-destroyed");
+document.getElementById("monitor-screen").classList.remove("bsod");
+document.getElementById("monitor-hp-fill").style.width = "100%";
+document.getElementById("monitor-hp-text").textContent = "Прочность: 100%";
+document.getElementById("cracks-svg").innerHTML = "";
+const msgEl = document.getElementById("monitor-msg");
+msgEl.style.color = "rgb(97, 212, 174)";
+msgEl.textContent = annoyingMessages[Math.floor(Math.random() * annoyingMessages.length)];
+playPopSound();
+}
+// --- 3. ШРЕДЕР ---
+let shreddedTotal = 0;
+function shredProblem() {
+const input = document.getElementById("problem-input");
+const paper = document.getElementById("paper-sheet");
+const machine = document.getElementById("shredder-machine");
+const stripsContainer = document.getElementById("shredder-strips");
+const btn = document.getElementById("shred-btn");
+if (!input.value.trim()) { alert("Напиши проблему на листе!"); return; }
+btn.disabled = true;
+btn.textContent = "⏳ Уничтожаем...";
+playShredderSound();
+paper.classList.add("shredding-active");
+machine.classList.add("shredder-vibrate");
+stripsContainer.innerHTML = "";
+for (let i = 0; i < 18; i++) {
+const strip = document.createElement("div");
+strip.className = "paper-strip strip-active";
+stripsContainer.appendChild(strip);
+}
+setTimeout(() => {
+paper.classList.remove("shredding-active");
+machine.classList.remove("shredder-vibrate");
+stripsContainer.innerHTML = "";
+input.value = "";
+btn.disabled = false;
+btn.textContent = "🗑️ Засунуть в шредер";
+shreddedTotal++;
+document.getElementById("shred-counter").textContent = "Уничтожено: " + shreddedTotal;
+}, 2850);
+}
+// --- 4. КОМПЛЕКСНЫЙ ПУЛЬТ (5 В 1) ---
+let boxClicks = 0, boxBusy = false;
+const boxPhrases = ["😒 Не трогай!", "🙄 Я только выключила!", "😠 Прекрати!", "🤬 Откушу курсор!", "😤 Злой механический вздох"];
+function toggleUselessBox() {
+if (boxBusy) return;
+boxBusy = true;
+boxClicks++;
+const track = document.getElementById("switch-track");
+const paw = document.getElementById("robot-paw");
+track.classList.add("is-on");
+playMechClickSound();
+document.getElementById("box-mood-text").textContent = boxPhrases[Math.min(boxClicks - 1, boxPhrases.length - 1)];
+setTimeout(() => {
+paw.classList.add("paw-out");
+setTimeout(() => {
+track.classList.remove("is-on");
+playPopSound();
+setTimeout(() => { paw.classList.remove("paw-out"); boxBusy = false; }, 200);
+}, 180);
+}, 350);
+}
+let mechClicks = 0;
+function pressMechKey() {
+mechClicks++;
+playMechClickSound();
+document.getElementById("key-counter-text").textContent = "Кликов: " + mechClicks;
+}
+let spinnerAngle = 0, spinnerVelocity = 0;
+const spinnerEl = document.getElementById("spinner-toy");
+function boostSpinner() {
+spinnerVelocity = Math.min(spinnerVelocity + 18, 65);
+playPopSound();
+}
+setInterval(() => {
+if (spinnerVelocity > 0.1) {
+spinnerAngle = (spinnerAngle + spinnerVelocity) % 360;
+spinnerEl.style.transform = "rotate(" + spinnerAngle + "deg)";
+spinnerVelocity *= 0.985;
+document.getElementById("spinner-speed-text").textContent = "Скорость: " + Math.round(spinnerVelocity * 15) + " об/мин";
+}
+}, 30);
+const canvas = document.getElementById("neon-canvas");
+const ctx2d = canvas.getContext("2d");
+let drawing = false;
+function resizeCanvas() {
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+function drawNeon(e) {
+if (!drawing) return;
+const rect = canvas.getBoundingClientRect();
+const clientX = e.touches ? e.touches.clientX : e.clientX;
+const clientY = e.touches ? e.touches.clientY : e.clientY;
+ctx2d.fillStyle = "rgb(255, 0, 140)";
+ctx2d.beginPath();
+ctx2d.arc(clientX - rect.left, clientY - rect.top, 6, 0, Math.PI * 2);
+ctx2d.fill();
+}
+canvas.onmousedown = () => drawing = true;
+canvas.onmouseup = () => drawing = false;
+canvas.onmousemove = drawNeon;
+canvas.ontouchstart = (e) => { drawing = true; drawNeon(e); };
+canvas.ontouchend = () => drawing = false;
+canvas.ontouchmove = drawNeon;
+setInterval(() => {
+ctx2d.fillStyle = "rgba(17, 17, 17, 0.08)";
+ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+}, 60);
+// --- 5. ОХОТА С ТАПКОМ ---
+let bugsSquashed = 0;
+const bugArena = document.getElementById("bug-arena");
+const bugEmojis = ["🦟", "🕷️", "🐝", "🐞"];
+function spawnBug() {
+if (bugArena.querySelectorAll(".bug-target").length >= 4) return;
+const bug = document.createElement("div");
+bug.className = "bug-target";
+bug.textContent = bugEmojis[Math.floor(Math.random() * bugEmojis.length)];
+bug.style.left = Math.random() * 80 + "%";
+bug.style.top = Math.random() * 75 + "%";
+const moveTimer = setInterval(() => {
+if (!bug.parentElement) { clearInterval(moveTimer); return; }
+bug.style.left = Math.random() * 82 + "%";
+bug.style.top = Math.random() * 78 + "%";
+}, 650);
+bug.onclick = (e) => {
+e.stopPropagation();
+clearInterval(moveTimer);
+playSmashSound(false);
+bugsSquashed++;
+document.getElementById("bug-score").textContent = "Прихлопнуто: " + bugsSquashed;
+const splat = document.createElement("div");
+splat.className = "bug-splat";
+splat.textContent = "💥";
+splat.style.left = bug.style.left;
+splat.style.top = bug.style.top;
+bugArena.appendChild(splat);
+bug.remove();
+};
+bugArena.appendChild(bug);
+}
+setInterval(spawnBug, 1100);
+function clearSplats() {
+bugArena.querySelectorAll(".bug-splat").forEach(s => s.remove());
+playPopSound();
+}
+        // --- 6. БОКСЁРСКАЯ ГРУША НА ПРУЖИНЕ ---
+        let punchTotal = 0;
+        let bagAngle = 0;
+        let bagVelocity = 0;
+
+        function updateBagLabel() {
+            const select = document.getElementById("bag-preset");
+            document.getElementById("bag-custom").value = "";
+            document.getElementById("bag-sticker").textContent = select.value;
+        }
+
+        function updateBagCustom() {
+            const customVal = document.getElementById("bag-custom").value.trim();
+            const select = document.getElementById("bag-preset");
+            document.getElementById("bag-sticker").textContent = customVal ? customVal.toUpperCase() : select.value;
+        }
+
+        function punchBag(event) {
+            const arena = document.getElementById("bag-arena");
+            const rect = arena.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const centerX = rect.width / 2;
+
+            // Бьём слева — груша летит вправо, бьём справа — влево
+            const direction = clickX < centerX ? 1 : -1;
+            bagVelocity += direction * (14 + Math.random() * 6);
+
+            punchTotal++;
+            document.getElementById("punch-counter").textContent = "Ударов: " + punchTotal;
+            playSmashSound(false);
+
+            const sparks = ["💥", "💢", "💫", "⚡"];
+            const spark = document.createElement("span");
+            spark.className = "hit-float-text";
+            spark.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+            spark.style.left = (clickX - 15) + "px";
+            spark.style.top = (event.clientY - rect.top - 20) + "px";
+            arena.appendChild(spark);
+            setTimeout(() => spark.remove(), 550);
+        }
+
+        // Физика пружины для груши
+        setInterval(() => {
+            const bag = document.getElementById("punching-bag");
+            if (!bag) return;
+            const springForce = -0.14 * bagAngle;
+            bagVelocity = (bagVelocity + springForce) * 0.88;
+            bagAngle += bagVelocity;
+            bagAngle = Math.max(-55, Math.min(55, bagAngle));
+            bag.style.transform = "rotate(" + bagAngle + "deg)";
+        }, 25);
+    </script>
+        <script>
+    // ================= МИНИ-ИГРЫ (антистресс) =================
+    function gmBeep(freq, dur, type) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = type || "sine"; o.frequency.value = freq;
+            g.gain.setValueAtTime(0.18, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.12));
+            o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + (dur || 0.12) + 0.02);
+            setTimeout(() => ctx.close && ctx.close(), 400);
+        } catch (e) {}
+    }
+    function gmLog(t) { try { if (typeof logUserEvent === "function") logUserEvent(t); } catch (e) {} }
+    function gmGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function gmSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    // ---------- Найди пару ----------
+    const MEM_EMOJI = ["🐙", "🌵", "🍉", "🚀", "🎧", "🦊", "🌈", "🍩"];
+    let memFirst = null, memLock = false, memMoves = 0, memPairs = 0;
+    function memStart() {
+        const deck = [...MEM_EMOJI, ...MEM_EMOJI].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById("mem-grid");
+        grid.innerHTML = "";
+        memFirst = null; memLock = false; memMoves = 0; memPairs = 0;
+        deck.forEach(e => {
+            const b = document.createElement("button");
+            b.className = "gm-card"; b.dataset.e = e; b.setAttribute("aria-label", "Карточка");
+            b.innerHTML = '<span class="gm-front">?</span><span class="gm-back">' + e + '</span>';
+            b.onclick = () => memFlip(b);
+            grid.appendChild(b);
+        });
+        memUpdate();
+        document.getElementById("mem-msg").textContent = "Переворачивай карточки и ищи одинаковые. Без таймера и спешки.";
+        const best = gmGet("pt_mem_best");
+        document.getElementById("mem-best").textContent = "🏆 Рекорд: " + (best ? best + " ход." : "—");
+    }
+    function memUpdate() {
+        document.getElementById("mem-moves").textContent = "Ходов: " + memMoves;
+        document.getElementById("mem-found").textContent = "Найдено пар: " + memPairs + " / 8";
+    }
+    function memFlip(b) {
+        if (memLock || b.classList.contains("open") || b.classList.contains("done")) return;
+        b.classList.add("open"); gmBeep(420 + Math.random() * 120, 0.07);
+        if (!memFirst) { memFirst = b; return; }
+        memMoves++;
+        if (memFirst.dataset.e === b.dataset.e) {
+            memFirst.classList.add("done"); b.classList.add("done");
+            memPairs++; memFirst = null; gmBeep(760, 0.15, "triangle"); memUpdate();
+            if (memPairs === 8) {
+                const best = Number(gmGet("pt_mem_best") || 0);
+                if (!best || memMoves < best) gmSet("pt_mem_best", memMoves);
+                document.getElementById("mem-best").textContent = "🏆 Рекорд: " + gmGet("pt_mem_best") + " ход.";
+                document.getElementById("mem-msg").textContent = "🎉 Готово за " + memMoves + " ходов! Выдохни и можешь сыграть ещё.";
+                gmLog("Игра: Найди пару — победа за " + memMoves + " ходов");
+            }
+        } else {
+            memLock = true; const a = memFirst; memFirst = null; memUpdate();
+            setTimeout(() => { a.classList.remove("open"); b.classList.remove("open"); memLock = false; }, 700);
+        }
+    }
+    memStart();
+
+    // ---------- Прогони тревоги ----------
+    const WH_EMOJI = ["😰", "💭", "👾", "📱", "😬", "⏰", "🌪️"];
+    let whScore = 0, whLeft = 30, whTimer = null, whPop = null, whCur = -1, whRun = false;
+    (function () {
+        const g = document.getElementById("wh-grid");
+        for (let i = 0; i < 9; i++) {
+            const h = document.createElement("button");
+            h.className = "gm-hole"; h.setAttribute("aria-label", "Нора");
+            h.onclick = () => whHit(i, h);
+            g.appendChild(h);
+        }
+        const best = gmGet("pt_wh_best");
+        if (best) document.getElementById("wh-best").textContent = "🏆 Рекорд: " + best;
+    })();
+    function whHit(i, el) {
+        if (!whRun || i !== whCur || !el.classList.contains("up")) return;
+        whScore++; el.classList.remove("up"); el.textContent = "💥"; whCur = -1; gmBeep(520 + Math.random() * 300, 0.09, "square");
+        document.getElementById("wh-score").textContent = "Прогнано: " + whScore;
+        setTimeout(() => { if (!el.classList.contains("up")) el.textContent = ""; }, 250);
+    }
+    function whNext() {
+        const holes = document.querySelectorAll("#wh-grid .gm-hole");
+        holes.forEach(h => { h.classList.remove("up"); h.textContent = ""; });
+        if (!whRun) return;
+        let i; do { i = Math.floor(Math.random() * 9); } while (i === whCur);
+        whCur = i; holes[i].classList.add("up"); holes[i].textContent = WH_EMOJI[Math.floor(Math.random() * WH_EMOJI.length)];
+        const speed = Math.max(420, 900 - whScore * 12);
+        whPop = setTimeout(whNext, speed);
+    }
+    function whStart() {
+        clearInterval(whTimer); clearTimeout(whPop);
+        whScore = 0; whLeft = 30; whRun = true; whCur = -1;
+        document.getElementById("wh-score").textContent = "Прогнано: 0";
+        document.getElementById("wh-time").textContent = "⏱️ 30 сек";
+        document.getElementById("wh-msg").textContent = "Поехали! Жми на тревожные мысли.";
+        document.getElementById("wh-start").textContent = "↺ Заново";
+        gmLog("Игра: Прогони тревоги — старт");
+        whNext();
+        whTimer = setInterval(() => {
+            whLeft--; document.getElementById("wh-time").textContent = "⏱️ " + whLeft + " сек";
+            if (whLeft <= 0) whEnd();
+        }, 1000);
+    }
+    function whEnd() {
+        whRun = false; clearInterval(whTimer); clearTimeout(whPop); whNext();
+        const best = Number(gmGet("pt_wh_best") || 0);
+        if (whScore > best) { gmSet("pt_wh_best", whScore); document.getElementById("wh-best").textContent = "🏆 Рекорд: " + whScore; }
+        document.getElementById("wh-msg").textContent = "Время! Прогнано тревог: " + whScore + (whScore > best ? " — новый рекорд 🎉" : ". Тревоги отступили, можно выдохнуть.");
+        document.getElementById("wh-start").textContent = "▶ Ещё раз (30 сек)";
+        gmLog("Игра: Прогони тревоги — результат " + whScore);
+    }
+    </script>
+<script src="vibes.js"></script>
+</body>
+</html>

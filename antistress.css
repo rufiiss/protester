@@ -1,0 +1,853 @@
+/* =========================================
+   ВКЛАДКА «АНТИСТРЕСС» — ПРЕМИУМ СТИЛЬ
+   ========================================= */
+
+/* --- 1. ПУПЫРЧАТАЯ ПЛЁНКА --- */
+.bubble-stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #166534;
+    box-shadow: 0 2px 8px rgba(22, 101, 52, 0.06);
+    box-sizing: border-box;
+}
+
+.bubble-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    padding: 20px;
+    background: linear-gradient(145deg, #e6f7f1 0%, #d1fae5 100%);
+    border: 1px solid #a7f3d0;
+    border-radius: 16px;
+    box-shadow: inset 0 2px 10px rgba(16, 185, 129, 0.1), 0 4px 14px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+}
+
+.bubble {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, #6ee7b7 35%, #10b981 80%, #059669 100%);
+    border: 1px solid rgba(5, 150, 105, 0.4);
+    box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3), inset 0 -3px 6px rgba(4, 120, 87, 0.35);
+    cursor: pointer;
+    transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease;
+    user-select: none;
+}
+
+.bubble:hover:not(.popped) {
+    transform: scale(1.05);
+}
+
+.bubble:active:not(.popped) {
+    transform: scale(0.92);
+}
+
+.bubble.popped {
+    background: radial-gradient(circle at 50% 50%, #a7f3d0 0%, #6ee7b7 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: inset 0 4px 8px rgba(6, 95, 70, 0.28);
+    transform: scale(0.93);
+    cursor: default;
+}
+
+/* --- 2. МИНИ-ИГРА «РАЗБЕЙ МОНИТОР» --- */
+.hp-bar-wrap {
+    width: 100%;
+    max-width: 480px;
+    height: 32px;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.hp-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+    transition: width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 8px;
+}
+
+.hp-bar-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 13px;
+    color: #0f172a;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+}
+
+.smash-arena {
+    width: 100%;
+    min-height: 290px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: crosshair;
+    user-select: none;
+    box-sizing: border-box;
+    padding: 10px 0;
+}
+
+.monitor-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 460px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.monitor-screen {
+    width: 100%;
+    height: 230px;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    border: 12px solid #334155;
+    border-radius: 16px;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25), inset 0 0 25px rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s ease;
+    box-sizing: border-box;
+}
+
+.monitor-screen::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.monitor-screen.bsod {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+}
+
+.monitor-msg {
+    color: #34d399;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    z-index: 1;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
+}
+
+.cracks-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+}
+
+.monitor-stand {
+    width: 84px;
+    height: 28px;
+    background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+    border-radius: 0 0 6px 6px;
+    position: relative;
+}
+
+.monitor-stand::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 8px;
+    background-color: #334155;
+    border-radius: 4px;
+}
+
+@keyframes monitorHit {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-10px, 5px) rotate(-3deg); }
+    50% { transform: translate(10px, -5px) rotate(3deg); }
+    75% { transform: translate(-6px, 3px) rotate(-1.5deg); }
+}
+
+.monitor-hit { animation: monitorHit 0.2s ease; }
+.monitor-destroyed { transform: rotate(6deg) translateY(14px); opacity: 0.8; }
+
+@keyframes floatHit {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-55px) scale(1.35); opacity: 0; }
+}
+
+.hit-float-text {
+    position: absolute;
+    color: #f43f5e;
+    font-weight: 900;
+    font-size: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 2px #fff;
+    pointer-events: none;
+    z-index: 10;
+    animation: floatHit 0.6s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- 3. ШРЕДЕР (ЦЕНТРИРОВАННЫЙ И С ОТСТУПОМ) --- */
+.shredder-stage {
+    width: 100% !important;
+    max-width: 680px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Центрирует всё содержимое по горизонтали */
+    justify-content: center; /* Центрирует по вертикали, если есть свободное место */
+    text-align: center; /* Центрирует текст */
+    overflow: hidden;
+    padding-top: 12px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    gap: 20px !important; /* Увеличили расстояние между элементами внутри шредера */
+}
+
+.paper-sheet {
+    width: 92% !important;
+    min-height: 135px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #cbd5e1;
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    padding: 26px 24px;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Центрируем полоски и инпут внутри листа */
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    margin: 0 auto; /* Выравнивание листа по центру */
+}
+
+.paper-lines {
+    height: 1px;
+    background-color: #e2e8f0;
+    width: 100%;
+}
+
+.paper-input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px dashed #94a3b8;
+    background: transparent;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 18px !important;
+    font-weight: 600;
+    color: #1e293b;
+    padding: 10px 8px;
+    outline: none;
+    text-align: center;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.paper-input:focus {
+    border-bottom-color: rgb(5, 5, 107);
+}
+
+.shredder-machine {
+    width: 100% !important;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 50%, #0f172a 100%);
+    border: 1px solid #475569;
+    border-radius: 16px;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.28);
+    padding: 24px 28px !important;
+    color: white;
+    position: relative;
+    z-index: 3;
+    box-sizing: border-box;
+    text-align: center;
+    margin: 0 auto; /* Центрируем корпус машины */
+}
+
+.shredder-slot {
+    width: 92% !important;
+    height: 14px !important;
+    background-color: #020617;
+    margin: 0 auto 16px auto;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    box-shadow: inset 0 4px 10px #000000, 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
+.shredder-strips-out {
+    width: 92% !important;
+    height: 150px !important;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    margin: 0 auto; /* Центрируем блок с полосками */
+}
+
+.paper-strip {
+    flex: 1;
+    background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%);
+    border-left: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    border-radius: 0 0 4px 4px;
+    height: 0%;
+}
+
+/* Увеличиваем отступ перед кнопкой шредера */
+.random-card-body > #shred-btn {
+    margin-top: 24px !important;
+}
+
+@keyframes shredPaperDown {
+    0% { transform: translateY(0); opacity: 1; }
+    85% { transform: translateY(140px); opacity: 1; }
+    100% { transform: translateY(170px); opacity: 0; }
+}
+
+@keyframes stripFall {
+    0% { height: 0%; transform: translateY(0); opacity: 1; }
+    60% { height: 100%; transform: translateY(0); opacity: 1; }
+    100% { height: 100%; transform: translateY(150px); opacity: 0; }
+}
+
+.shredding-active { 
+    animation: shredPaperDown 2.6s forwards linear !important; 
+}
+
+.shredder-vibrate { 
+    animation: shredderVibrate 0.09s infinite !important; 
+}
+
+/* Тряска шредера во время работы */
+@keyframes shredderVibrate {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(-1.5px, 1px); }
+    50%  { transform: translate(1.5px, -1px); }
+    75%  { transform: translate(-1px, -1px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Обрезки бумаги: растут из щели и падают вниз (JS добавляет класс strip-active) */
+.paper-strip.strip-active {
+    animation: stripFall 2.6s forwards ease-in;
+}
+.paper-strip.strip-active:nth-child(3n)   { animation-delay: 0.06s; }
+.paper-strip.strip-active:nth-child(3n+1) { animation-delay: 0.12s; }
+.paper-strip.strip-active:nth-child(5n)   { animation-delay: 0.18s; }
+
+
+
+/* --- 4. АНТИСТРЕСС-ПУЛЬТ (5 В 1) --- */
+.fidget-board {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.fidget-cell {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    min-height: 195px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fidget-cell:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+}
+
+.fidget-cell.wide-cell {
+    grid-column: span 2;
+}
+
+.fidget-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: rgb(5, 5, 107);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* Вредный тумблер */
+.switch-track {
+    width: 106px;
+    height: 52px;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    border: 2px solid #0f172a;
+    border-radius: 30px;
+    padding: 4px;
+    cursor: pointer;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+    transition: background 0.2s ease;
+}
+
+.switch-track.is-on {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+}
+
+.switch-knob {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 100%);
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.switch-track.is-on .switch-knob {
+    transform: translateX(54px);
+}
+
+.robot-paw {
+    position: absolute;
+    right: -140px;
+    top: 48%;
+    font-size: 42px;
+    transition: right 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.robot-paw.paw-out { right: 26%; }
+
+/* 3D Механическая клавиша */
+.mech-keycap {
+    width: 88px;
+    height: 88px;
+    background: linear-gradient(180deg, #ff1a97 0%, #e1007a 100%);
+    color: white;
+    border: 1px solid #9d0055;
+    border-radius: 16px;
+    box-shadow: 0 8px 0 #830047, 0 12px 18px rgba(225, 0, 122, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.4);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+.mech-keycap:active {
+    transform: translateY(6px);
+    box-shadow: 0 2px 0 #830047, 0 4px 8px rgba(225, 0, 122, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.3);
+}
+
+/* Турбо-спиннер */
+.spinner-toy {
+    font-size: 72px;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+    transition: filter 0.2s;
+}
+
+.spinner-toy:hover {
+    filter: drop-shadow(0 8px 14px rgba(123, 14, 138, 0.3));
+}
+
+/* Неоновая доска */
+.neon-canvas {
+    width: 100%;
+    height: 160px;
+    background: radial-gradient(circle at center, #18181b 0%, #09090b 100%);
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+    cursor: crosshair;
+    touch-action: none;
+    box-sizing: border-box;
+}
+
+/* Шар дыхания */
+@keyframes breathePulse {
+    0%, 100% {
+        transform: scale(0.75);
+        background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981);
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    }
+    50% {
+        transform: scale(1.15);
+        background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899);
+        box-shadow: 0 0 30px rgba(236, 72, 153, 0.65);
+    }
+}
+
+.breath-orb {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    animation: breathePulse 8s infinite ease-in-out;
+}
+
+/* --- 5. ОХОТА С ТАПКОМ --- */
+.bug-arena {
+    width: 100%;
+    height: 300px;
+    background-color: #ffffff;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.05);
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.bug-target {
+    position: absolute;
+    font-size: 36px;
+    cursor: pointer;
+    transition: left 0.45s linear, top 0.45s linear, transform 0.2s ease;
+    z-index: 5;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+}
+
+.bug-target:hover {
+    transform: scale(1.15);
+}
+
+.bug-splat {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* --- 6. БОКСЁРСКАЯ ГРУША НА ПРУЖИНЕ --- */
+.bag-target-controls {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
+    flex-wrap: wrap;
+}
+
+.bag-select, .bag-custom-input {
+    flex: 1 1 180px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.bag-select:focus, .bag-custom-input:focus {
+    background-color: #ffffff;
+    border-color: rgb(160, 67, 197);
+    box-shadow: 0 0 0 3px rgba(160, 67, 197, 0.15);
+}
+
+.bag-arena {
+    width: 100%;
+    max-width: 480px;
+    height: 270px;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: inset 0 2px 12px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.punching-bag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+    z-index: 2;
+}
+
+.bag-pillow {
+    width: 124px;
+    height: 158px;
+    background: radial-gradient(circle at 32% 28%, #ff47ab 0%, #db0078 65%, #990054 100%);
+    border: 2px solid #70003d;
+    border-radius: 60px 60px 38px 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    box-shadow: 0 10px 20px rgba(153, 0, 84, 0.25), inset -10px -10px 18px rgba(0, 0, 0, 0.3), inset 6px 6px 12px rgba(255, 255, 255, 0.35);
+}
+
+.bag-sticker {
+    background-color: #fef08a;
+    color: #1e293b;
+    border: 1px dashed #854d0e;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    transform: rotate(-4deg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    word-break: break-word;
+}
+
+.bag-spring {
+    width: 20px;
+    height: 44px;
+    background: repeating-linear-gradient(
+        0deg,
+        #334155,
+        #334155 5px,
+        #94a3b8 5px,
+        #94a3b8 9px
+    );
+    border-left: 1px solid #1e293b;
+    border-right: 1px solid #1e293b;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bag-base {
+    width: 160px;
+    height: 22px;
+    background: linear-gradient(180deg, rgb(12, 12, 140) 0%, rgb(5, 5, 107) 100%);
+    border: 1px solid #020240;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -2px 10px rgba(5, 5, 107, 0.2);
+    z-index: 3;
+}
+
+@media (max-width: 768px) {
+    /* Общая сетка: карточки выстраиваются в один вертикальный столбец */
+    .random-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .random-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .random-card-body {
+        padding: 16px;
+    }
+
+    /* 1. Пупырчатая пленка: уменьшаем сетку под экран телефона */
+    .bubble-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .bubble-stats-bar {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    /* 2. Монитор: уменьшаем высоту экрана для мобильных */
+    .monitor-screen {
+        height: 180px;
+        border-width: 8px;
+    }
+
+    .monitor-msg {
+        font-size: 14px;
+        padding: 0 8px;
+    }
+
+    /* 3. Шредер: защита от зума на iOS и компактный вид */
+    .paper-input {
+        font-size: 16px; /* Ровно 16px предотвращает нежелательный зум на iPhone */
+        padding: 6px;
+    }
+
+    .shredder-machine {
+        padding: 16px;
+    }
+
+    /* 4. Антистресс-пульт (5 в 1): превращаем сетку в один столбец */
+    .fidget-board {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .fidget-cell.wide-cell {
+        grid-column: span 1;
+    }
+
+    .fidget-cell {
+        min-height: 170px;
+    }
+
+    /* Неоновый холст адаптируется по ширине */
+    .neon-canvas {
+        height: 140px;
+    }
+
+    /* 5. Тапок и Груша: компактные арены под ширину экрана */
+    .bug-arena,
+    .bag-arena {
+        height: 230px;
+    }
+
+    .bag-target-controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .bag-select, 
+    .bag-custom-input {
+        font-size: 16px; /* Защита от автозума */
+        flex: 1 1 100%;
+    }
+}
+
+/* Дополнительно для очень узких экранов (смартфоны до 400px) */
+@media (max-width: 400px) {
+    .bubble-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .monitor-screen {
+        height: 160px;
+    }
+}
+
+/* =========================================
+   ШИРОКИЕ КАРТОЧКИ ПО ДВА В РЯД (ПОЧТИ НА ВСЕЙ ЭКРАН)
+   ========================================= */
+
+@media (min-width: 769px) {
+    /* 1. Расширяем контейнер страницы, чтобы он использовал почти всю ширину экрана */
+    .main-content.random-page {
+        max-width: 96% !important; /* Растягиваем на 96% ширины экрана */
+        margin: 0 auto !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    /* 2. Делаем сетку двухколоночной с минимальными отступами, чтобы карточки были огромными */
+    .main-content.random-page .random-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 28px !important;
+        align-items: stretch !important;
+    }
+
+    /* 3. Растягиваем карточки на всю доступную высоту и ширину ячейки сетки */
+    .main-content.random-page .random-card {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 4. Тело карточки заполняет пространство */
+    .main-content.random-page .random-card-body {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+    }
+
+    /* 5. Увеличиваем внутренние элементы (арены, холсты, блоки), чтобы они тоже стали крупнее внутри больших карточек */
+    .random-card .smash-arena,
+    .random-card .bug-arena,
+    .random-card #bag-arena,
+    .random-card .bubble-grid,
+    .random-card .fidget-board {
+        min-height: 320px !important; /* Делаем интерактивные зоны выше и просторнее */
+    }
+
+    /* Большой холст для рисования */
+    .random-card .neon-canvas {
+        min-height: 280px !important;
+        width: 100% !important;
+    }
+}
+
+
+
+
+
+/* ===== МИНИ-ИГРЫ: «Найди пару» и «Прогони тревоги» ===== */
+.gm-msg { margin: 0; font-size: 14px; line-height: 1.45; color: #444; min-height: 20px; }
+.gm-mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 380px; }
+.gm-card { position: relative; aspect-ratio: 1; padding: 0; cursor: pointer; border: 2px solid rgb(5, 5, 107); background: rgb(97, 60, 190); color: #fff; font-size: 30px; box-shadow: 3px 3px 0 rgb(5, 5, 107); transition: transform .15s, background .2s; }
+.gm-card .gm-front, .gm-card .gm-back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity .15s; }
+.gm-card .gm-back { opacity: 0; font-size: 34px; }
+.gm-card:hover { transform: translate(-1px, -1px); }
+.gm-card.open, .gm-card.done { background: #fff; }
+.gm-card.open .gm-front, .gm-card.done .gm-front { opacity: 0; }
+.gm-card.open .gm-back, .gm-card.done .gm-back { opacity: 1; }
+.gm-card.done { background: #d9f7e7; border-color: #208a66; box-shadow: none; animation: gmPop .35s; }
+@keyframes gmPop { 50% { transform: scale(1.12); } }
+.gm-wh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 330px; min-height: 0 !important; }
+.gm-hole { aspect-ratio: 1; padding: 0; cursor: pointer; font-size: 38px; border: 3px solid rgb(5, 5, 107); border-radius: 50%; background: radial-gradient(circle at 50% 70%, #3a2a1a, #1b130c 70%); box-shadow: inset 0 6px 12px rgba(0,0,0,.6); transition: transform .08s; line-height: 1; }
+.gm-hole.up { background: radial-gradient(circle at 50% 70%, #ffd48a, #e08a1e 70%); transform: scale(1.06); animation: gmUp .18s ease-out; }
+@keyframes gmUp { from { transform: scale(.6); } to { transform: scale(1.06); } }
+html.dark-theme .gm-msg { color: #b9b9cf; }
+html.dark-theme .gm-card.open { background: #2a2a3d; }
+html.dark-theme .gm-card.done { background: #12301f; }
+@media (max-width: 640px) { .gm-mem-grid { gap: 7px; } .gm-card { font-size: 24px; } .gm-card .gm-back { font-size: 28px; } }
+
+.bag-select, .bag-custom-input { min-width: 0; max-width: 100%; }

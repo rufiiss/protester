@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пробей себя — отчёт по открытым источникам · ProTestEr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="random.css">
+    <link rel="stylesheet" href="vibes.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <link rel="icon" type="image/png" href="image/Без названия.jpg">
+    <link rel="stylesheet" href="probe.css">
+    <link rel="stylesheet" href="probe2.css">
+    <style>
+        /* Дополнительные стили для строгого отчета */
+        .osint-container { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+        .dossier-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        .dossier-table th, .dossier-table td { border: 1px solid rgb(5, 5, 107); padding: 8px 12px; text-align: left; }
+        .dossier-table th { background-color: rgb(5, 5, 107); color: #fff; }
+        .dossier-table td { background-color: #fff; color: #111; }
+    </style>
+</head>
+<body>
+   <header>
+    <div class="header-top-row">
+        <p style="font-size: 30px; margin: 0;">
+            <a href="index.html" style="text-decoration: none; color: inherit;"><b>ProTestEr</b></a>
+        </p>
+        <div class="track-player" id="track-player-widget">
+            <div class="track-selector-wrap">
+                <button id="track-dropdown-btn" class="track-select-btn" title="Выбрать трек">
+                    🎵 <span id="track-name">Загрузка...</span> ▾
+                </button>
+                <ul id="track-list-dropdown" class="track-dropdown-menu" style="display: none;"></ul>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <button id="music-toggle-btn" class="music-btn">▶ Включить</button>
+                <button id="music-stop-btn" class="music-btn stop-btn" title="Остановить и сбросить">⏹ Стоп</button>
+                <button id="music-next-btn" class="music-btn" title="Следующий трек">⏭</button>
+            </div>
+            <audio id="daily-track"></audio>
+        </div>
+    </div>
+    <hr>
+    <nav class="main-nav">
+        <a href="index.html" class="nav-tab">🧠 Тесты</a>
+        <a href="random.html" class="nav-tab">🎲 Случайная случайность</a>
+        <a href="antistress.html" class="nav-tab">🎈 Антистресс</a>
+        <a href="scream.html" class="nav-tab">📢 Стена крика</a>
+        <a href="probe.html" class="nav-tab active">🕵️ Пробей себя</a>
+        <a href="useful.html" class="nav-tab">🧰 Полезное</a>
+        <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
+        <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+    </nav>
+</header>
+
+    <main class="main-content random-page">
+        <h1>🕵️ Пробей себя: отчёт по открытым источникам</h1>
+        <p class="pr-lead">
+            Введите данные — сайт поищет человека в интернете, проверит ники в соцсетях и площадках, отфильтрует тёзок и добавит
+            матричный разбор по дате рождения (Квадрат Пифагора + Матрица судьбы). В отчёт попадает <b>только найденное</b>, ничего не выдумывается.
+        </p>
+
+        <div id="probe-form-box" class="probe-box">
+            <div class="probe-header-bar">
+                <span>📁 ДАННЫЕ ДЛЯ ПОИСКА</span>
+                <span class="probe-badge-live">v2 · ТОЧНЫЙ РЕЖИМ</span>
+            </div>
+            <div class="probe-body">
+                <div class="probe-grid">
+                    <div>
+                        <label class="probe-label" for="p-fio">Фамилия Имя (Отчество):</label>
+                        <input type="text" id="p-fio" class="probe-input" placeholder="Иванова Мария Сергеевна" autocomplete="off">
+                    </div>
+                    <div>
+                        <label class="probe-label" for="p-dob">Дата рождения:</label>
+                        <input type="date" id="p-dob" class="probe-input">
+                    </div>
+                </div>
+                <div>
+                    <label class="probe-label" for="p-city">Город / вуз / место работы (сильно повышает точность):</label>
+                    <input type="text" id="p-city" class="probe-input" placeholder="Например: Казань, КФУ">
+                </div>
+                <div class="probe-grid">
+                    <div>
+                        <label class="probe-label" for="p-tg">Telegram:</label>
+                        <input type="text" id="p-tg" class="probe-input" placeholder="@username или ссылка">
+                    </div>
+                    <div>
+                        <label class="probe-label" for="p-inst">Instagram:</label>
+                        <input type="text" id="p-inst" class="probe-input" placeholder="ник или ссылка">
+                    </div>
+                </div>
+                <div class="probe-grid">
+                    <div>
+                        <label class="probe-label" for="p-vk">ВКонтакте:</label>
+                        <input type="text" id="p-vk" class="probe-input" placeholder="id или короткое имя">
+                    </div>
+                    <div>
+                        <label class="probe-label" for="p-nick">Другие ники (через запятую):</label>
+                        <input type="text" id="p-nick" class="probe-input" placeholder="GitHub, TikTok, игровой ник…">
+                    </div>
+                </div>
+                <label class="pr-consent">
+                    <input type="checkbox" id="p-consent">
+                    <span>Я ищу информацию о себе или о человеке с его ведома, использую только открытые данные и не буду применять отчёт для травли или преследования.</span>
+                </label>
+                <button id="start-probe-btn" class="probe-submit-btn" onclick="runAiProbe()">🔎 Собрать отчёт</button>
+            </div>
+        </div>
+
+        <div id="scanner-box" class="scanner-box" style="display: none;">
+            <div class="scanner-title">
+                <span>⚡ ИДЁТ ПОИСК И АНАЛИЗ</span>
+                <span id="scanner-percent">0%</span>
+            </div>
+            <div class="scanner-bar-wrap"><div id="scanner-fill" class="scanner-bar-fill"></div></div>
+            <div id="scanner-log" class="scanner-log"></div>
+        </div>
+
+        <div id="dossier-result" class="dossier-card" style="display: none;">
+            <div class="dossier-header">
+                <h2 id="dossier-name" style="margin:0;font-size:20px;">ОТЧЁТ</h2>
+                <span class="dossier-stamp">ОТКРЫТЫЕ ДАННЫЕ</span>
+            </div>
+            <div id="dossier-tags" class="dossier-tags"></div>
+
+            <div class="dossier-section"><h3 class="dossier-section-title">📊 Сводка</h3><div id="sec-summary"></div></div>
+            <div class="dossier-section"><h3 class="dossier-section-title">👤 Найденные профили</h3><div id="sec-profiles"></div></div>
+            <div class="dossier-section"><h3 class="dossier-section-title">🌐 Упоминания в интернете</h3><div id="sec-web"></div></div>
+            <div class="dossier-section"><h3 class="dossier-section-title">🔗 Проверить вручную (соцсети закрыты для роботов)</h3><div id="sec-manual"></div></div>
+            <div class="dossier-section"><h3 class="dossier-section-title">🔢 Матричный разбор · Квадрат Пифагора</h3><div id="sec-pyth"></div></div>
+            <div class="dossier-section"><h3 class="dossier-section-title">🔮 Матричный разбор · Матрица судьбы</h3><div id="sec-dest"></div></div>
+            <div class="dossier-section pr-final"><h3 class="dossier-section-title">📝 Итоги</h3><div id="sec-final"></div></div>
+
+            <div class="pr-actions">
+                <button id="copy-btn" class="probe-submit-btn" onclick="copyReport()">📋 Скопировать отчёт</button>
+                <button class="probe-submit-btn" onclick="printReport()">🖨 Печать / PDF</button>
+                <button class="probe-submit-btn alt" onclick="resetProbe()">🔄 Новый запрос</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-about">
+            <h3>ОТЧЁТ ПО ОТКРЫТЫМ ИСТОЧНИКАМ</h3>
+            <p>Мы не взламываем аккаунты и не ищем закрытые данные: только то, что видно поисковикам и публичным API. Совпадение по имени — не доказательство.</p>
+        </div>
+    </footer>
+
+    <script src="tracker.js"></script>
+    <script src="player.js"></script>
+    <script src="matrix-data.js"></script>
+    <script src="probe.js"></script>
+    <script src="vibes.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

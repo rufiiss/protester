@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Книга жалоб и предложений — ProTestEr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="random.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <link rel="icon" type="image/png" href="image/Без названия.jpg">
+    <link rel="stylesheet" href="vibes.css">
+    <style>
+        .book-form-card {
+            background: white;
+            border: 2px solid rgb(5, 5, 107);
+            box-shadow: 6px 6px 0px rgb(5, 5, 107);
+            padding: 24px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+        .book-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .book-post {
+            background: white;
+            border: 2px solid rgb(5, 5, 107);
+            box-shadow: 4px 4px 0px rgba(5, 5, 107, 0.2);
+            padding: 18px;
+            border-radius: 10px;
+            position: relative;
+        }
+        .book-post.is-author {
+            background: #fffbeb;
+            border-color: #d97706;
+            box-shadow: 4px 4px 0px rgba(217, 119, 6, 0.3);
+        }
+        .badge-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .tag-жалоба { background: #fee2e2; color: #991b1b; }
+        .tag-предложение { background: #e0e7ff; color: #3730a3; }
+        .tag-мысль_автора { background: #fef3c7; color: #92400e; }
+        
+        .book-input, .book-select, .book-textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            border: 2px solid rgb(5, 5, 107);
+            background: #fafafa;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            outline: none;
+            box-sizing: border-box;
+            font-weight: 500;
+        }
+        .book-textarea { resize: vertical; min-height: 90px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <p style="font-size: 30px;">
+                <a href="index.html" style="text-decoration: none; color: inherit;"><b>ProTestEr</b></a>
+            </p>
+        </div>
+        <hr>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-tab">🧠 Тесты</a>
+            <a href="random.html" class="nav-tab">🎲 Случайная случайность</a>
+            <a href="antistress.html" class="nav-tab">🎈 Антистресс</a>
+            <a href="scream.html" class="nav-tab">📢 Стена крика</a>
+            <a href="feedback-book.html" class="nav-tab active">📖 Книга жалоб</a>
+            <a href="useful.html" class="nav-tab">🧰 Полезное</a>
+            <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
+            <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+        </nav>
+    </header>
+
+    <main class="main-content random-page">
+        <h1>📖 Открытая книга жалоб и предложений</h1>
+        <p class="page-subtitle">Оставь свой отзыв, идею или жалобу на тесты. Здесь же публикуются официальные мысли и объявления от автора сайта!</p>
+
+        <!-- Форма отправки -->
+        <div class="book-form-card">
+            <h3 style="margin-bottom: 14px; color: rgb(5, 5, 107);">✍️ Написать в книгу</h3>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Твоё имя или ник:</label>
+                    <input type="text" id="fb-name" class="book-input" placeholder="Аноним">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Тип записи:</label>
+                    <select id="fb-category" class="book-select">
+                        <option value="предложение">💡 Предложение/ Мнение</option>
+                        <option value="жалоба">🤬 Жалоба / Баг</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Текст сообщения:</label>
+                <textarea id="fb-text" class="book-textarea" placeholder="Напиши всё, что думаешь..."></textarea>
+            </div>
+            <button id="fb-submit-btn" class="fb-btn review-btn" style="width: 100%; padding: 12px;" onclick="postFeedback()">📤 Опубликовать запись</button>
+        </div>
+
+        <h2 style="margin-bottom: 16px;">💬 Записи посетителей и автора:</h2>
+        <div id="feedback-feed" class="book-feed">
+            <p style="color: #666;">Загружаем книгу записей...</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-about">
+            <h3>НЕ ЭКЗАМЕН. ТВОЙ ЭКСПЕРИМЕНТ.</h3>
+            <p>ProTestEr — тесты для тех, кому мало «кажется, я знаю».</p>
+        </div>
+    </footer>
+
+    <script src="tracker.js"></script>
+    <script src="player.js"></script>
+    <script>
+        const PROJECT_ID = "fpudfywdusuxptivtykg";
+        const DB_URL = "https://" + PROJECT_ID + ".supabase.co";
+        const DB_KEY = "sb_publishable_bXjpOWUI8haiuK4o21rMQw_-vTD4I0z";
+
+        async function loadFeedbackFeed() {
+            const feed = document.getElementById("feedback-feed");
+            try {
+                const res = await fetch(DB_URL + "/rest/v1/site_feedback_book?select=*&order=created_at.desc&limit=50", {
+                    headers: { "apikey": DB_KEY }
+                });
+                const posts = await res.json();
+
+                if (!posts || posts.length === 0) {
+                    feed.innerHTML = "<p>Книга пока пуста. Станьте первым!</p>";
+                    return;
+                }
+
+                feed.innerHTML = "";
+                posts.forEach(p => {
+                    const card = document.createElement("div");
+                    const isAuthor = p.category === "мысль_автора";
+                    card.className = "book-post" + (isAuthor ? " is-author" : "");
+
+                    const dateStr = new Date(p.created_at).toLocaleString("ru-RU", {
+                        day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+                    });
+
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span class="badge-tag tag-${p.category}">${p.category === 'мысль_автора' ? '👑 Мысль автора' : (p.category === 'жалоба' ? '🤬 Жалоба' : '💡 Предложение')}</span>
+                            <span style="font-size: 12px; color: #777;">${dateStr}</span>
+                        </div>
+                        <h4 style="margin-bottom: 6px; color: rgb(5, 5, 107);">👤 ${escapeHtml(p.author_name)}</h4>
+                        <p style="font-size: 15px; color: #222; line-height: 1.4; white-space: pre-wrap;">${escapeHtml(p.message)}</p>
+                    `;
+                    feed.appendChild(card);
+                });
+            } catch (e) {
+                feed.innerHTML = "<p style='color: red;'>Не удалось загрузить записи.</p>";
+            }
+        }
+
+        async function postFeedback() {
+            const nameInput = document.getElementById("fb-name");
+            const catSelect = document.getElementById("fb-category");
+            const textInput = document.getElementById("fb-text");
+            const btn = document.getElementById("fb-submit-btn");
+
+            const text = textInput.value.trim();
+            if (!text) {
+                alert("Напишите текст сообщения!");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Публикуем...";
+
+            try {
+                const res = await fetch(DB_URL + "/rest/v1/site_feedback_book", {
+                    method: "POST",
+                    headers: {
+                        "apikey": DB_KEY,
+                        "Authorization": "Bearer " + DB_KEY,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({
+                        author_name: nameInput.value.trim() || getVisitorName() || "Аноним",
+                        category: catSelect.value,
+                        message: text
+                    })
+                });
+
+                if (res.ok) {
+                    textInput.value = "";
+                    loadFeedbackFeed();
+                } else {
+                    alert("Ошибка отправки.");
+                }
+            } catch (e) {
+                alert("Ошибка соединения с базой.");
+            }
+            btn.disabled = false;
+            btn.textContent = "📤 Опубликовать запись";
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        document.addEventListener("DOMContentLoaded", loadFeedbackFeed);
+    </script>
+     <script>
+        // Уникальный идентификатор браузера/устройства посетителя
+function getVisitorId() {
+    let vid = localStorage.getItem("protester_visitor_id");
+    if (!vid) {
+        vid = "vis_" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+        localStorage.setItem("protester_visitor_id", vid);
+    }
+    return vid;
+}
+
+// Строгое имя посетителя: либо введённое им ранее, либо "Гость #<короткий ID>"
+function getVisitorName() {
+    const savedName = localStorage.getItem("protester_user_name");
+    if (savedName && savedName.trim()) {
+        return savedName.trim();
+    }
+    const shortCode = getVisitorId().replace("vis_", "").substring(0, 4).toUpperCase();
+    return `Гость #${shortCode}`;
+}
+
+// Функция сохранения имени (вызывать везде, где пользователь вводит ФИО или ник)
+function setVisitorName(newName) {
+    if (newName && newName.trim()) {
+        localStorage.setItem("protester_user_name", newName.trim().substring(0, 40));
+    }
+}
+    </script>
+    <script>
+    // Проверяем сохраненную тему в localStorage еще до загрузки DOM
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        // Если сохранена темная или (если ничего не сохранено) у пользователя темная тема в системе
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            document.documentElement.classList.add('dark-theme');
+        }
+    })();
+</script>
+    <script src="vibes.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

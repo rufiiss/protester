@@ -1,0 +1,169 @@
+/* --- Стили для системы вайбов --- */
+.vibes-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 2px solid rgb(5, 5, 107);
+    padding: 4px 10px;
+    box-shadow: 2px 2px 0px rgb(5, 5, 107);
+    font-weight: bold;
+    font-size: 13px;
+}
+.vibes-select {
+    border: none;
+    background: transparent;
+    font-weight: bold;
+    font-size: 13px;
+    color: rgb(5, 5, 107);
+    cursor: pointer;
+    outline: none;
+}
+
+/* Контейнер для падающих частиц вайба */
+#vibe-particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99999;
+    overflow: hidden;
+}
+
+/* Частицы вайбов */
+.vibe-particle {
+    position: absolute;
+    top: -20px;
+    animation: vibeFall linear infinite;
+    user-select: none;
+}
+
+@keyframes vibeFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+/* Темы оформления страниц */
+body.vibe-newyear {
+    background-color: #f0f4f8 !important;
+}
+body.vibe-glamour {
+    background-color: #fff5f8 !important;
+}
+body.vibe-depressive {
+    background-color: #1a1c23 !important;
+    color: #cfd2dc !important;
+}
+body.vibe-fun {
+    background-color: #fffdf0 !important;
+}
+body.vibe-holiday {
+    background-color: #f4fff4 !important;
+}
+
+/* =========================================
+   ТЕМНАЯ ТЕМА: СЕРО-ЧЕРНАЯ С КРАСНЫМ НЕОНОМ
+   ========================================= */
+html.dark-theme {
+    --bg-color: #0b0b0d;          /* Глубокий черный фон страницы */
+    --text-color: #d1d1d6;        /* Спокойный светлый текст */
+    --card-bg: #141417;           /* Темно-серый фон карточек */
+    --header-bg: #141417;
+    --accent-red: #ff003c;        /* Неоновый красный акцент */
+}
+
+/* Применение переменных и красного неона для темной темы */
+html.dark-theme body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* Карточки тестов в темной теме */
+html.dark-theme .card {
+    background-color: var(--card-bg) !important;
+    border-color: #2a2a30 !important;
+}
+
+html.dark-theme .card-body {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+}
+
+html.dark-theme .card-link:hover .card {
+    box-shadow: 4px 4px 0px var(--accent-red) !important;
+    border-color: var(--accent-red) !important;
+}
+
+/* Шапка и навигация в темных тонах с красными акцентами */
+html.dark-theme header {
+    background-color: #0f0f12 !important;
+    color: var(--text-color) !important;
+    border-bottom: 2px solid #222 !important;
+}
+
+html.dark-theme .nav-tab {
+    background-color: #18181c !important;
+    color: #e1e1e6 !important;
+    border-color: #2e2e35 !important;
+    box-shadow: 3px 3px 0px var(--accent-red) !important;
+}
+
+html.dark-theme .nav-tab:hover {
+    background-color: var(--accent-red) !important;
+    color: white !important;
+}
+
+html.dark-theme .nav-tab.active {
+    background-color: var(--accent-red) !important;
+    color: white !important;
+}
+
+/* Кнопки, плеер и виджеты в темной теме */
+html.dark-theme .header-fb-btn,
+html.dark-theme .track-player,
+html.dark-theme .vibes-widget {
+    background-color: #18181c !important;
+    color: #e1e1e6 !important;
+    border-color: #333 !important;
+    box-shadow: 3px 3px 0px var(--accent-red) !important;
+}
+
+html.dark-theme .music-btn,
+html.dark-theme .fb-submit-btn {
+    background-color: var(--accent-red) !important;
+    color: white !important;
+    border-color: #800020 !important;
+}
+
+/* Акцентные заголовки и рамки */
+html.dark-theme hr {
+    background-color: #2a2a30 !important;
+}
+
+html.dark-theme .quiz-box {
+    background-color: var(--card-bg) !important;
+    border-color: #333 !important;
+    box-shadow: 6px 6px 0px var(--accent-red) !important;
+    color: var(--text-color) !important;
+}
+
+html.dark-theme .option-btn {
+    background-color: #1c1c21 !important;
+    color: var(--text-color) !important;
+    border-color: #333 !important;
+}
+
+html.dark-theme .option-btn:hover,
+html.dark-theme .option-btn.selected {
+    background-color: var(--accent-red) !important;
+    color: white !important;
+    border-color: var(--accent-red) !important;
+}
