@@ -151,7 +151,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     function loadTrack(index, shouldPlay = false, startTime = 0) {
         const track = playlist[index];
         // кодируем каждый сегмент: иначе «#» в имени файла (#кАроче.mp3) обрезает адрес
-        audio.src = track.src.split("/").map(encodeURIComponent).join("/");
+        audio.src = track.src.startsWith("http")
+    ? track.src
+    : track.src.split("/").map(encodeURIComponent).join("/");
+
         if (trackNameEl) trackNameEl.textContent = track.title;
         localStorage.setItem("protester_track_index", index);
         renderTrackList();
