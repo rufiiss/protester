@@ -1406,9 +1406,10 @@ if (nextBtn) {
             return;
         }
 
-        if (chosenOption.scores && chosenOption.scores.genius) {
+                if (chosenOption.isCorrect === true) {
             correctAnswers++;
         }
+
 
         for (const [nameKey, points] of Object.entries(chosenOption.scores)) {
             scores[nameKey] = (scores[nameKey] || 0) + points;
