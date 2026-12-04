@@ -444,7 +444,7 @@
                         : "";
 
                                         // Функция отрисовки одного комментария (или ответа с отступом)
-                    function renderSingleComment(c, isReply = false) {
+                   function renderSingleComment(c, isReply = false, rootId = null) {
                         const cDate = c.created_at ? new Date(c.created_at).toLocaleString("ru-RU", {
                             day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
                         }) : "";
@@ -465,7 +465,8 @@
                                 <div class="comment-body">${escapeHtml(c.message)}</div>
                                 ${commentMediaHtml}
                                 <div style="margin-top: 6px;">
-                                    <button type="button" onclick="setReplyTo('${p.id}', '${c.id}', '${authorDisplay.replace(/'/g, "\\'")}')" style="background: none; border: none; color: #666; font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline;">
+                                    <button type="button" onclick="setReplyTo('${p.id}', '${c.id}', '${authorDisplay.replace(/'/g, "\\'")}', '${rootId || c.id}')"
+ style="background: none; border: none; color: #666; font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline;">
                                         Ответить
                                     </button>
                                 </div>
@@ -478,7 +479,8 @@
                         ? `<div style="color: #777; font-size: 13px; padding: 4px 0;">Пока тихо. Напиши первый комментарий!</div>`
                         : rootComments.map(root => {
                             const replies = textComments.filter(r => String(r.parent_id) === String(root.id));
-                            return renderSingleComment(root, false) + replies.map(r => renderSingleComment(r, true)).join("");
+                            return renderSingleComment(root, false, root.id) + replies.map(r => renderSingleComment(r, true, root.id)).join("");
+
                         }).join("");
 
                     card.innerHTML = `
