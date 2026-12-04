@@ -1226,6 +1226,18 @@ function renderQuestion() {
     questionEl.textContent = displayQuestionText;
     optionsEl.innerHTML = "";
 
+    const oldHint = document.getElementById("knowledge-lock-hint");
+if (oldHint) oldHint.remove();
+
+if (currentTest.isKnowledge) {
+    const hint = document.createElement("p");
+    hint.id = "knowledge-lock-hint";
+    hint.style.cssText = "font-size: 13px; color: #666; margin-top: 12px;";
+    hint.textContent = "⚠️ В тестах на знания ответ фиксируется сразу после нажатия — изменить его нельзя.";
+    optionsEl.after(hint);
+}
+
+
     if (q.effect === "fall") setTimeout(() => questionEl.classList.add("falling-text"), 400);
     if (q.effect === "upsideDown") questionEl.classList.add("upside-down");
 
