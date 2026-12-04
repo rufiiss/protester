@@ -443,25 +443,42 @@
                         ? `<div class="thought-media"><img src="${escapeHtml(p.file_url)}" alt="Прикрепленное изображение"></div>`
                         : "";
 
+                                        // Функция отрисовки одного комментария (или ответа с отступом)
+                    function renderSingleComment(c, isReply = false) {
+                        const cDate = c.created_at ? new Date(c.created_at).toLocaleString("ru-RU", {
+                            day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+                        }) : "";
+                        const commentMediaHtml = c.file_url
+                            ? `<div class="comment-media"><img src="${escapeHtml(c.file_url)}" alt="Прикрепленный файл"></div>`
+                            : "";
+                        const authorDisplay = escapeHtml(c.user_name || "Аноним");
+                        const replyStyle = isReply
+                            ? `style="margin-left: 26px; border-left: 2px solid #ccc; padding-left: 10px;"`
+                            : "";
+
+                        return `
+                            <div class="comment-item" ${replyStyle}>
+                                <div class="comment-item-top">
+                                    <span class="comment-author">${isReply ? "↳ " : ""}👤 ${authorDisplay}</span>
+                                    <span>${cDate}</span>
+                                </div>
+                                <div class="comment-body">${escapeHtml(c.message)}</div>
+                                ${commentMediaHtml}
+                                <div style="margin-top: 6px;">
+                                    <button type="button" onclick="setReplyTo('${p.id}', '${c.id}', '${authorDisplay.replace(/'/g, "\\'")}')" style="background: none; border: none; color: #666; font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline;">
+                                        Ответить
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    const rootComments = textComments.filter(c => !c.parent_id);
                     const commentsHtml = textComments.length === 0
                         ? `<div style="color: #777; font-size: 13px; padding: 4px 0;">Пока тихо. Напиши первый комментарий!</div>`
-                        : textComments.map(c => {
-                            const cDate = c.created_at ? new Date(c.created_at).toLocaleString("ru-RU", {
-                                day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
-                            }) : "";
-                            const commentMediaHtml = c.file_url
-                                ? `<div class="comment-media"><img src="${escapeHtml(c.file_url)}" alt="Прикрепленный файл"></div>`
-                                : "";
-                            return `
-                                <div class="comment-item">
-                                    <div class="comment-item-top">
-                                        <span class="comment-author">👤 ${escapeHtml(c.user_name || "Аноним")}</span>
-                                        <span>${cDate}</span>
-                                    </div>
-                                    <div class="comment-body">${escapeHtml(c.message)}</div>
-                                    ${commentMediaHtml}
-                                </div>
-                            `;
+                        : rootComments.map(root => {
+                            const replies = textComments.filter(r => String(r.parent_id) === String(root.id));
+                            return renderSingleComment(root, false) + replies.map(r => renderSingleComment(r, true)).join("");
                         }).join("");
 
                     card.innerHTML = `
@@ -491,9 +508,18 @@
                             <div class="comments-list" id="comments-list-${p.id}">
                                 ${commentsHtml}
                             </div>
+
+                            <!-- Плашка ответа на комментарий -->
+                            <div id="reply-banner-${p.id}" style="display: none; font-size: 12px; background: #eee; padding: 5px 10px; border-radius: 6px; margin-bottom: 6px; justify-content: space-between; align-items: center;">
+                                <span>Ответ для: <b id="reply-target-${p.id}"></b></span>
+                                <button type="button" onclick="cancelReply('${p.id}')" style="background: none; border: none; cursor: pointer; font-weight: bold;">✕</button>
+                            </div>
+
                             <form class="comment-form" onsubmit="event.preventDefault(); sendComment('${p.id}');">
+                                <input type="hidden" id="reply-parent-${p.id}" value="">
                                 <input type="text" id="name-input-${p.id}" class="comment-name-input" placeholder="Твоё имя" value="${savedName}" maxlength="30">
                                 <input type="text" id="comment-input-${p.id}" class="comment-text-input" placeholder="Написать комментарий..." maxlength="500" required>
+
                                 <input type="file" id="file-input-${p.id}" accept="image/*" style="display: none;" onchange="document.getElementById('file-label-${p.id}').textContent = this.files.length ? '📎 ' + this.files[0].name.substring(0, 10) + '...' : '📎 Файл'">
                                 <button type="button" id="file-label-${p.id}" class="comment-file-btn" onclick="document.getElementById('file-input-${p.id}').click()" title="Прикрепить картинку">📎 Файл</button>
                                 <button type="submit" id="send-btn-${p.id}" class="comment-send-btn">Отправить</button>
