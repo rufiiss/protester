@@ -634,9 +634,18 @@
         }
 
         document.addEventListener("DOMContentLoaded", loadThoughts);
+    </script>
+    <script>
+    // Проверяем сохраненную тему в localStorage еще до загрузки DOM
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            document.documentElement.classList.add('dark-theme');
         }
     })();
+
 </script>
     <script src="vibes.js"></script>
     <script src="theme.js"></script>
