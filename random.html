@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Случайная случайность — ProTestEr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="random.css">
+    <link rel="stylesheet" href="vibes.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <link rel="icon" type="image/png" href="image/Без названия.jpg">
+</head>
+<body>
+   <header>
+    <div class="header-top-row">
+        <p style="font-size: 30px; margin: 0;">
+            <a href="index.html" style="text-decoration: none; color: inherit;"><b>ProTestEr</b></a>
+        </p>
+        
+        <!-- Плеер находится ровно напротив названия сайта -->
+        <div class="track-player" id="track-player-widget">
+            <div class="track-selector-wrap">
+                <button id="track-dropdown-btn" class="track-select-btn" title="Выбрать трек">
+                    🎵 <span id="track-name">Загрузка...</span> ▾
+                </button>
+                <ul id="track-list-dropdown" class="track-dropdown-menu" style="display: none;"></ul>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <button id="music-toggle-btn" class="music-btn">▶ Включить</button>
+                <button id="music-stop-btn" class="music-btn stop-btn" title="Остановить и сбросить">⏹ Стоп</button>
+                <button id="music-next-btn" class="music-btn" title="Следующий трек">⏭</button>
+            </div>
+            <audio id="daily-track"></audio>
+        </div>
+    </div>
+    <hr>
+    <nav class="main-nav">
+            <a href="index.html" class="nav-tab">🧠 Тесты</a>
+            <a href="random.html" class="nav-tab active">🎲 Случайная случайность</a>
+            <a href="antistress.html" class="nav-tab">🎈 Антистресс</a>
+            <a href="scream.html" class="nav-tab">📢 Стена крика</a>
+            <a href="probe.html" class="nav-tab">🕵️ Пробей себя</a>
+            <a href="useful.html" class="nav-tab">🧰 Полезное</a>
+            <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
+            <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+        </nav>
+</header>
+
+    <main class="main-content random-page">
+        <h1>🎲 Случайная случайность</h1>
+        <p style="color: #444; margin-top: -10px; font-size: 17px;">Когда лень принимать решения самостоятельно — доверься слепому коду.</p>
+
+        <div class="random-grid">
+            
+            <!-- БЛОК 1: ПЕЧЕНЬКА СУДЬБЫ -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(255, 0, 140);">
+                    <p> ПЕЧЕНЬКА СУДЬБЫ • ПРЕДСКАЗАНИЕ НА ДЕНЬ</p>
+                </div>
+                <div class="random-card-body">
+                    <span class="daily-badge"> Твоё предсказание на сегодня</span>
+                    <div id="cookie-icon" class="cookie-emoji" onclick="crackCookie()" title="Нажми, чтобы разломить">🥠</div>
+                    <p id="cookie-hint" class="cookie-hint">Нажми на печеньку, чтобы узнать, что ждёт тебя в ближайшие 24 часа</p>
+                    <div id="cookie-result" class="random-result-box" style="display: none;"></div>
+                    <button id="cookie-btn" class="quiz-btn" onclick="crackCookie()">Разломить печеньку дня</button>
+                </div>
+            </div>
+
+            <!-- БЛОК 2: ДВОЙНОЙ РАНДОМАЙЗЕР (ДА/НЕТ И ЧИСЛА) -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(5, 5, 107);">
+                    <p> ОРАКУЛ «ДА / НЕТ» И ГЕНЕРАТОР ЧИСЕЛ</p>
+                </div>
+                <div class="random-card-body">
+                    <!-- Часть А: Да или Нет -->
+                    <div class="sub-block">
+                        <p class="sub-title">Задай вопрос вслух и узнай ответ Вселенной:</p>
+                        <div id="yesno-result" class="yesno-badge">?</div>
+                        <p id="yesno-comment" class="yesno-subtext">Вселенная ждёт твоего вопроса...</p>
+                        <button class="quiz-btn" onclick="flipYesNo()">Решить судьбу (Да / Нет)</button>
+                    </div>
+
+                    <hr class="sub-hr">
+
+                    <!-- Часть Б: Генератор чисел -->
+                    <div class="sub-block">
+                        <p class="sub-title">Случайное число из заданного диапазона:</p>
+                        <div class="range-inputs">
+                            <input type="number" id="range-min" class="rng-input" value="1" placeholder="От">
+                            <span style="font-weight: bold; font-size: 20px;">—</span>
+                            <input type="number" id="range-max" class="rng-input" value="100" placeholder="До">
+                        </div>
+                        <div id="number-result" class="number-display">0</div>
+                        <button class="quiz-btn secondary-btn" onclick="generateRangeNumber()">Сгенерировать число</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 3: ГЕНЕРАТОР ПОХВАЛЫ -->
+            <div class="random-card">
+                <div class="card-header" style="background-color: rgb(32, 138, 102);">
+                    <p> ГЕНЕРАТОР ПОХВАЛЫ И ДЕРЗКИХ ПОДКАТОВ</p>
+                </div>
+                <div class="random-card-body">
+                    <p style="color: #444; font-size: 16px; line-height: 1.4;">Если никто сегодня не сказал, какой ты потрясающий человек — это сделает алгоритм.</p>
+                    <div id="praise-result" class="praise-box">
+                        Нажми на кнопку ниже, чтобы получить дозу обожания ✨
+                    </div>
+                    <button class="fb-btn proposal-btn" onclick="generatePraise()"> Похвали меня</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-about">
+            <h3>НЕ ЭКЗАМЕН. ТВОЙ ЭКСПЕРИМЕНТ.</h3>
+            <p>ProTestEr — тесты для тех, кому мало «кажется, я знаю». Здесь ошибаться нормально. А узнавать новое — главное.</p>
+        </div>
+    </footer>
+<script src="tracker.js"></script>
+<script src="player.js"></script>
+    <script>
+        // --- 1. ЛОГИКА ПЕЧЕНЬКИ СУДЬБЫ (ПРЕДСКАЗАНИЕ НА ДЕНЬ) ---
+        const fortunes = [
+            "Сегодня звёзды советуют тебе не открывать рот до обеда. И после обеда, на всякий случай, тоже.",
+            "Сегодня тебя ждёт неожиданная финансовая прибыль! Скорее всего, найдёшь 10 рублей в зимней куртке.",
+            "Твой счастливый цвет на сегодня — цвет твоих синяков под глазами.",
+            "Не откладывай на завтра то, что можно вообще не делать. Вселенная одобряет твою лень сегодня.",
+            "Сегодня в твоей жизни появится человек, который перевернёт всё с ног на голову. Возможно, это будет курьер с перепутанным заказом.",
+            "Сегодня идеальный день, чтобы сделать вид, что ты очень занят, и пойти пить чай.",
+            "Осторожно: твой уровень сарказма сегодня может пробить озоновый слой.",
+            "Удача уже стучится в твою дверь! Жаль, что ты сидишь в наушниках.",
+            "Твоя интуиция сегодня работает на 100%. Если кажется, что пора лечь спать — тебе не кажется.",
+            "В ближайшие 24 часа ты примешь гениальное решение. Правда, поймёшь это только через три года.",
+            "Сегодня кто-то тайно восхищается твоим умом и красотой. Скорее всего, это твоё отражение в зеркале.",
+            "Сегодня тот самый день, когда можно съесть вкусняшку и не считать калории — они сегодня в отпуске."
+        ];
+
+        function crackCookie() {
+            const icon = document.getElementById("cookie-icon");
+            const hint = document.getElementById("cookie-hint");
+            const resultBox = document.getElementById("cookie-result");
+            const btn = document.getElementById("cookie-btn");
+
+            icon.classList.remove("cookie-shake");
+            void icon.offsetWidth;
+            icon.classList.add("cookie-shake");
+
+            setTimeout(() => {
+                icon.textContent = "🥠✨";
+                hint.style.display = "none";
+                const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+                resultBox.textContent = "«" + randomFortune + "»";
+                resultBox.style.display = "block";
+                btn.textContent = "Разломить ещё одну печеньку";
+            }, 300);
+        }
+
+        // --- 2А. ЛОГИКА ДА / НЕТ ---
+        const yesNoVariants = [
+            { answer: "ДА!", comment: "Звёзды, коты и рандомайзер единогласно за.", color: "rgb(32, 138, 102)" },
+            { answer: "НЕТ!", comment: "Даже не думай. Потом спасибо скажешь.", color: "rgb(206, 0, 0)" },
+            { answer: "ОДНОЗНАЧНО ДА", comment: "Действуй, пока не передумал!", color: "rgb(32, 138, 102)" },
+            { answer: "КАТЕГОРИЧЕСКИ НЕТ", comment: "Вселенная сейчас активно машет руками и кричит «стой!».", color: "rgb(206, 0, 0)" },
+            { answer: "50 НА 50", comment: "Монетка встала на ребро. Решай сам, не перекладывай ответственность.", color: "rgb(255, 0, 140)" }
+        ];
+
+        function flipYesNo() {
+            const badge = document.getElementById("yesno-result");
+            const comment = document.getElementById("yesno-comment");
+
+            badge.textContent = "⏳";
+            badge.style.backgroundColor = "rgb(5, 5, 107)";
+            comment.textContent = "Советуемся с космосом...";
+
+            setTimeout(() => {
+                const choice = yesNoVariants[Math.floor(Math.random() * yesNoVariants.length)];
+                badge.textContent = choice.answer;
+                badge.style.backgroundColor = choice.color;
+                comment.textContent = choice.comment;
+            }, 350);
+        }
+
+        // --- 2Б. ЛОГИКА РАНДОМАЙЗЕРА ЧИСЕЛ ---
+        function generateRangeNumber() {
+            const minInput = document.getElementById("range-min");
+            const maxInput = document.getElementById("range-max");
+            const display = document.getElementById("number-result");
+
+            let min = parseInt(minInput.value);
+            let max = parseInt(maxInput.value);
+
+            if (isNaN(min) || isNaN(max)) {
+                alert("Введи оба числа в диапазон!");
+                return;
+            }
+
+            if (min > max) {
+                [min, max] = [max, min];
+                minInput.value = min;
+                maxInput.value = max;
+            }
+
+            let ticks = 0;
+            const interval = setInterval(() => {
+                display.textContent = Math.floor(Math.random() * (max - min + 1)) + min;
+                ticks++;
+                if (ticks > 8) {
+                    clearInterval(interval);
+                    const finalNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                    display.textContent = finalNum;
+                }
+            }, 40);
+        }
+
+        // --- 3. ЛОГИКА ГЕНЕРАТОРА ПОХВАЛЫ И ПОДКАТОВ ---
+        const praises = [
+            // Добрые и тёплые комплименты
+"Ты удивительно светлый человек. Рядом с тобой даже самый пасмурный понедельник становится чуточку теплее!",
+"У тебя потрясающее чувство юмора и отличный вкус — не зря же ты зашёл именно на этот сайт.",
+"Ты справляешься со всеми сложностями намного лучше, чем тебе кажется. Гордись собой!",
+"Ты из тех редких людей, с которыми легко молчать, весело смеяться и спокойно жить.",
+// Подкаты в стиле «твои родители случайно не...» и дерзкие фразеологизмы
+"Твои родители случайно не кондитеры? Тогда откуда у них получилась такая сладкая булочка с корицей?!",
+"Твой папа случайно не террорист? Тогда откуда у него в семье такая бомба замедленного действия?!",
+"Твои родители случайно не пираты? Тогда где они откопали такое сокровище?!",
+"Твоя мама случайно не скульптор? Потому что античные статуи в Лувре сейчас нервно курят в сторонке от твоей красоты!",
+"Ты случайно не Google? Потому что в тебе есть абсолютно всё, что я искал всю свою жизнь!",
+"Ты случайно не Wi-Fi? Почему я чувствую между нами такую мощную связь?!",
+"У тебя случайно нет карты? А то я безнадёжно заблудился в твоих глазах!",
+"Ты не устал? Просто ты весь день бегаешь у меня в голове без перерыва на обед!",
+"Твоей красоте позавидовала бы даже Афродита, выходящая из пены морской, а твой интеллект острее бритвы Оккама!",
+"Если бы привлекательность облагалась налогом, ты бы уже давно обанкротил весь список Forbes.",
+"Ты настолько великолепен, что даже голуби на балконе при виде тебя выстраиваются в почётный караул.",
+"Когда ты заходишь в комнату, у люстры начинает мигать свет от переизбытка твоей харизмы!"
+];
+function generatePraise() {
+const box = document.getElementById("praise-result");
+box.classList.remove("praise-pop");
+void box.offsetWidth;
+box.classList.add("praise-pop");
+const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+box.textContent = randomPraise;
+}
+  </script>
+  <script>
+    // Проверяем сохраненную тему в localStorage еще до загрузки DOM
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        // Если сохранена темная или (если ничего не сохранено) у пользователя темная тема в системе
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            document.documentElement.classList.add('dark-theme');
+        }
+    })();
+</script>
+  <script src="vibes.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* =========================================
+   «ПРОБЕЙ СЕБЯ» v2 — оформление отчёта (probe2.css)
+   Классы pr-*, pq-*, dm-* создаются в probe.js
+   ========================================= */
+:root {
+    --pr-navy: rgb(5, 5, 107);
+    --pr-pink: rgb(255, 0, 140);
+    --pr-mint: rgb(97, 212, 174);
+}
+
+.pr-lead { font-size: 16px; line-height: 1.55; margin-bottom: 20px; max-width: 100%; overflow-wrap: anywhere; }
+
+/* согласие */
+.pr-consent {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin: 6px 0 16px; font-size: 14px; line-height: 1.45; cursor: pointer;
+}
+.pr-consent input { width: 20px; height: 20px; flex: 0 0 20px; margin-top: 2px; accent-color: var(--pr-pink); }
+
+/* кнопки под отчётом */
+.pr-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.pr-actions .probe-submit-btn { width: auto; flex: 1 1 200px; }
+.probe-submit-btn.alt { background-color: #fff; color: var(--pr-navy); border: 2px solid var(--pr-navy); }
+
+.dossier-card, .dossier-section, .pr-hit, .pr-prof, .dm-card { min-width: 0; overflow-wrap: anywhere; }
+
+/* сводка */
+.pr-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.pr-kpi { border: 2px solid var(--pr-navy); padding: 10px 8px; text-align: center; background: rgba(5, 5, 107, 0.04); }
+.pr-kpi b { display: block; font-size: 20px; color: var(--pr-navy); }
+.pr-kpi span { font-size: 12px; color: #444; }
+.pr-note { font-size: 13.5px; line-height: 1.5; color: #444; margin: 8px 0 0; }
+.pr-warn { font-size: 13.5px; line-height: 1.5; background: #fff6d6; border-left: 4px solid #e0a800; padding: 8px 10px; margin: 8px 0 0; color: #3a2e00; }
+.pr-h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--pr-navy); margin: 14px 0 8px; }
+
+/* найденные упоминания */
+.pr-hit { border: 1.5px solid var(--pr-navy); padding: 10px 12px; margin-bottom: 10px; background: #fff; }
+.pr-hit-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.pr-site { font-size: 12px; font-weight: 800; color: var(--pr-navy); text-transform: uppercase; }
+.pr-score { font-size: 11px; font-weight: 800; padding: 2px 8px; }
+.pr-score.hi { background: var(--pr-mint); color: #053b2a; }
+.pr-score.mid { background: #eee; color: #444; }
+.pr-hit a { font-weight: 700; color: var(--pr-navy); }
+.pr-hit p { font-size: 13.5px; margin: 4px 0; color: #222; }
+.pr-hit small { color: #666; font-size: 12px; }
+.pr-more { margin-top: 10px; }
+.pr-more summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+
+/* профили */
+.pr-prof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.pr-prof { display: flex; flex-direction: column; gap: 2px; padding: 10px; border: 2px solid var(--pr-navy); text-decoration: none; color: #111; background: #fff; }
+.pr-prof.ok { border-color: #0a8a5c; background: #effcf6; }
+.pr-prof.no { opacity: .65; }
+.pr-prof em { font-style: normal; font-size: 11px; font-weight: 800; }
+.pr-prof.ok em { color: #0a8a5c; }
+.pr-prof small { font-size: 12px; color: #555; }
+
+/* ручной поиск */
+.pr-manual { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-manual a {
+    background: var(--pr-navy); color: #fff; text-decoration: none;
+    padding: 8px 12px; font-size: 13px; font-weight: 700; min-height: 36px; display: inline-flex; align-items: center;
+}
+.pr-manual a:hover { background: var(--pr-pink); }
+
+/* итоги */
+.pr-key { padding-left: 20px; line-height: 1.55; }
+.pr-key li { margin-bottom: 6px; }
+.pr-ai { background: #f0f4ff; border-left: 4px solid var(--pr-navy); padding: 10px 12px; margin-top: 12px; }
+.pr-ai p { margin-top: 6px; line-height: 1.55; font-size: 14.5px; }
+
+/* Квадрат Пифагора */
+.pq-wrap { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.pq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 300px; }
+.pq-cell { border: 2px solid var(--pr-navy); aspect-ratio: 1 / 1; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; background: #fff; min-width: 0; }
+.pq-cell i { position: absolute; top: 3px; left: 5px; font-size: 10px; color: #888; font-style: normal; }
+.pq-cell b { font-size: 17px; color: var(--pr-navy); letter-spacing: 1px; word-break: break-all; }
+.pq-cell span { font-size: 9.5px; line-height: 1.15; color: #444; }
+.pq-cell.lv-0 { background: #f3f3f3; }
+.pq-cell.lv-1 { background: #eef7ff; }
+.pq-cell.lv-2 { background: #dff0ff; }
+.pq-cell.lv-3 { background: #c7f0e0; }
+.pq-cell.lv-4 { background: #ffd9ec; }
+.pq-side { flex: 1 1 200px; font-size: 14px; line-height: 1.5; }
+.pq-side p { margin-bottom: 8px; }
+.pq-list { display: grid; gap: 8px; }
+.pq-row { border-left: 4px solid var(--pr-pink); padding: 6px 10px; background: rgba(255, 0, 140, .04); }
+.pq-row p { font-size: 14px; line-height: 1.5; margin-top: 2px; }
+.pq-lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.pq-lines div { display: flex; justify-content: space-between; gap: 8px; border: 1.5px solid var(--pr-navy); padding: 6px 10px; font-size: 13px; background: #fff; }
+.pq-lines span { color: #555; text-align: right; }
+
+/* Матрица судьбы */
+.dm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.dm-card { display: flex; gap: 10px; border: 2px solid var(--pr-navy); padding: 10px; background: #fff; }
+.dm-num { flex: 0 0 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--pr-navy); color: var(--pr-mint); font-weight: 900; font-size: 18px; }
+.dm-card b { display: block; font-size: 14px; }
+.dm-card small { display: block; color: #666; font-size: 11.5px; margin-bottom: 4px; }
+.dm-card p { font-size: 13.5px; line-height: 1.45; }
+
+/* ----- тёмная тема ----- */
+html.dark-theme .pr-kpi, html.dark-theme .pr-hit, html.dark-theme .pr-prof, html.dark-theme .dm-card,
+html.dark-theme .pq-lines div, html.dark-theme .pq-cell { background: #14141c; color: #e8e8f2; border-color: #3a3a4c; }
+html.dark-theme .pr-kpi b, html.dark-theme .pr-site, html.dark-theme .pr-hit a, html.dark-theme .pq-cell b, html.dark-theme .pr-h4 { color: var(--pr-mint); }
+html.dark-theme .pr-kpi span, html.dark-theme .pr-note, html.dark-theme .pr-hit small, html.dark-theme .pr-prof small,
+html.dark-theme .pq-cell span, html.dark-theme .dm-card small, html.dark-theme .pq-lines span { color: #b9b9cf; }
+html.dark-theme .pr-hit p, html.dark-theme .pr-prof { color: #e8e8f2; }
+html.dark-theme .pr-warn { background: #2e2605; color: #ffe9a3; }
+html.dark-theme .pr-ai { background: #181a2e; }
+html.dark-theme .pr-prof.ok { background: #0f2a20; }
+html.dark-theme .pq-cell.lv-0 { background: #101017; }
+html.dark-theme .pq-cell.lv-3 { background: #0f2a20; }
+html.dark-theme .pq-cell.lv-4 { background: #3a0f27; }
+html.dark-theme .pr-manual a { background: #22223a; }
+html.dark-theme .probe-submit-btn.alt { background: transparent; color: var(--pr-mint); border-color: var(--pr-mint); }
+
+/* ----- телефон ----- */
+@media (max-width: 768px) {
+    .pr-kpis { grid-template-columns: repeat(2, 1fr); }
+    .pq-grid { max-width: 100%; margin: 0 auto; }
+    .pq-wrap { flex-direction: column; }
+    .dm-grid, .pr-prof-grid { grid-template-columns: 1fr; }
+    .pr-actions .probe-submit-btn { flex-basis: 100%; }
+}
+
+@media print {
+    header, footer, .pr-actions, #probe-form-box, #scanner-box { display: none !important; }
+    .dossier-card { box-shadow: none; animation: none; }
+}
