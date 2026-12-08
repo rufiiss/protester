@@ -6,7 +6,6 @@
     <title>Прохождение теста — ProTestEr</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="vibes.css">
-    <link rel="stylesheet" href="theme.css">
     <link rel="icon" type="image/png" href="image/Без названия.jpg">
 </head>
 <body class="test-body">
@@ -88,7 +87,6 @@
 
     <script src="script.js"></script>
     <script src="player.js"></script>
-    <script src="theme.js"></script>
     <script>
         // Уникальный идентификатор браузера/устройства посетителя
 function getVisitorId() {
@@ -118,17 +116,9 @@ function setVisitorName(newName) {
 }
     </script>
     <script>
-    // Проверяем сохраненную тему в localStorage еще до загрузки DOM
-    (function() {
-        const savedTheme = localStorage.getItem('theme');
-        // Если сохранена темная или (если ничего не сохранено) у пользователя темная тема в системе
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
-        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-            document.documentElement.classList.add('dark-theme');
-        }
-    })();
-</script>
+    // На странице прохождения теста тему не применяем: всегда светлое оформление
+    document.documentElement.classList.remove('dark-theme');
+    </script>
     <script src="vibes.js"></script>
 </body>
 </html>
