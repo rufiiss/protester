@@ -140,6 +140,13 @@
             box-shadow: 3px 3px 0px rgb(5, 5, 107);
             background: rgb(97, 212, 174);
         }
+        .reaction-btn.reacted {
+            background: rgb(97, 212, 174);
+        }
+        .reaction-btn:disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
         .reaction-btn:active {
             transform: translate(1px, 1px);
             box-shadow: 1px 1px 0px rgb(5, 5, 107);
@@ -320,9 +327,9 @@
             <a href="scream.html" class="nav-tab">📢 Стена крика</a>
             <a href="probe.html" class="nav-tab">🕵️ Пробей себя</a>
             <a href="useful.html" class="nav-tab">🧰 Полезное</a>
+            <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
             <a href="author-thoughts.html" class="nav-tab active">💡 Мысли автора</a>
             <a href="feedback-book.html" class="nav-tab">📖 Книга жалоб</a>
-            <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
         </nav>
     </header>
 
@@ -399,7 +406,7 @@
             const feed = document.getElementById("thoughts-feed");
             try {
                 // 1. Загружаем все посты автора
-                const res = await fetch(DB_URL + "/rest/v1/author_messages?order=created_at.desc", {
+                const res = await fetch(DB_URL + "/rest/v1/author_messages?visitor_id=eq.admin&order=created_at.desc", {
                     headers: {
                         "apikey": DB_KEY,
                         "Authorization": "Bearer " + DB_KEY
@@ -514,9 +521,9 @@
                         <!-- Панель реакций -->
                         <div class="reactions-bar">
                             ${EMOJIS.map(em => `
-                                <button class="reaction-btn" onclick="sendReaction('${p.id}', '${em}', this)">
+                                <button type="button" class="reaction-btn${hasReacted(p.id, em) ? ' reacted' : ''}" onclick="sendReaction('${p.id}', '${em}', this)">
                                     <span>${em}</span>
-                                    <span>${reactionCounts[em] || 0}</span>
+                                    <span class="reaction-count">${reactionCounts[em] || 0}</span>
                                 </button>
                             `).join("")}
                         </div>
@@ -556,7 +563,58 @@
             }
         }
 
-                function setReplyTo(thoughtId, commentId, authorName, rootId) {
+        
+        // ===== Реакции =====
+        // Реакция хранится строкой в thought_comments (emoji заполнен, message пустой),
+        // поэтому в списке комментариев её не видно, а считается она в loadThoughts().
+        function reactedKey(thoughtId, emoji) {
+            return "protester_react_" + thoughtId + "_" + emoji;
+        }
+        function hasReacted(thoughtId, emoji) {
+            try { return localStorage.getItem(reactedKey(thoughtId, emoji)) === "1"; } catch (e) { return false; }
+        }
+
+        async function sendReaction(thoughtId, emoji, btn) {
+            if (!btn || btn.disabled) return;
+            if (hasReacted(thoughtId, emoji)) return; // одна реакция каждого вида с устройства
+
+            const countEl = btn.querySelector(".reaction-count");
+            const prev = countEl ? (parseInt(countEl.textContent, 10) || 0) : 0;
+
+            // Сразу показываем +1, при ошибке откатываем
+            btn.disabled = true;
+            if (countEl) countEl.textContent = prev + 1;
+            btn.classList.add("reacted");
+
+            try {
+                const res = await fetch(DB_URL + "/rest/v1/thought_comments", {
+                    method: "POST",
+                    headers: {
+                        "apikey": DB_KEY,
+                        "Authorization": "Bearer " + DB_KEY,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({
+                        thought_id: Number(thoughtId) || thoughtId,
+                        visitor_id: getVisitorUid(),
+                        user_name: getSavedUserName() || "Аноним",
+                        emoji: emoji,
+                        message: ""
+                    })
+                });
+                if (!res.ok) throw new Error(await res.text());
+                try { localStorage.setItem(reactedKey(thoughtId, emoji), "1"); } catch (e) {}
+            } catch (e) {
+                console.error("Ошибка реакции:", e);
+                if (countEl) countEl.textContent = prev;
+                btn.classList.remove("reacted");
+                btn.disabled = false;
+                alert("Не удалось поставить реакцию. Попробуй ещё раз.");
+            }
+        }
+
+        function setReplyTo(thoughtId, commentId, authorName, rootId) {
             const parentInput = document.getElementById(`reply-parent-${thoughtId}`);
             const banner = document.getElementById(`reply-banner-${thoughtId}`);
             const targetEl = document.getElementById(`reply-target-${thoughtId}`);
