@@ -212,9 +212,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             e.stopPropagation();
             const isOpen = dropdownMenu.style.display === "block";
             dropdownMenu.style.display = isOpen ? "none" : "block";
+            if (!isOpen) {
+                const act = dropdownMenu.querySelector(".active-track");
+                if (act) dropdownMenu.scrollTop = Math.max(0, act.offsetTop - dropdownMenu.clientHeight / 2);
+            }
         };
-        document.addEventListener("click", () => {
-            dropdownMenu.style.display = "none";
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") dropdownMenu.style.display = "none";
+        });
+        document.addEventListener("click", (e) => {
+            if (!dropdownMenu.contains(e.target)) dropdownMenu.style.display = "none";
         });
     }
 
