@@ -206,8 +206,10 @@ html.dark-theme .track-dropdown-menu {
     color: var(--text) !important;
 }
 html.dark-theme .track-dropdown-menu li { color: var(--text) !important; background: transparent !important; }
+html.dark-theme .track-dropdown-menu li { border-bottom-color: var(--line) !important; }
 html.dark-theme .track-dropdown-menu li:hover,
-html.dark-theme .track-dropdown-menu li.active {
+html.dark-theme .track-dropdown-menu li.active,
+html.dark-theme .track-dropdown-menu li.active-track {
     background: rgba(255, 42, 95, 0.16) !important;
     color: #fff !important;
 }
