@@ -48,8 +48,9 @@
         <a href="scream.html" class="nav-tab">📢 Стена крика</a>
         <a href="probe.html" class="nav-tab">🕵️ Пробей себя</a>
         <a href="useful.html" class="nav-tab">🧰 Полезное</a>
-        <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
+        <a href="support.html" class="nav-tab active">💖 Поддержка автора</a>
         <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+        <a href="feedback-book.html" class="nav-tab">📖 Книга жалоб</a>
     </nav>
 </header>
 
@@ -87,7 +88,7 @@
                         </div>
 
                         <div class="support-btn-row">
-                            <button id="send-db-btn" class="fb-btn proposal-btn" style="flex: 1;" onclick="sendAuthorMessageDb()">📩 Отправить на сайт</button>
+                            <button id="send-db-btn" class="fb-btn proposal-btn" style="flex: 1;" onclick="sendAuthorMessageDb()">📩 Отправить в книгу жалоб</button>
                             <button class="fb-btn review-btn" style="flex: 1;" onclick="sendAuthorMessageTg()">✈️ Написать в Telegram</button>
                         </div>
                     </div>
@@ -146,6 +147,8 @@
         const DB_URL = ["https:", "", PROJECT_ID + ".supabase.co"].join("/");
         const DB_KEY = "sb_publishable_bXjpOWUI8haiuK4o21rMQw_-vTD4I0z";
 
+        // Сообщения посетителей уходят в «Книгу жалоб и предложений» (site_feedback_book),
+        // а НЕ в author_messages — там живут только посты автора для «Мыслей автора».
         async function sendAuthorMessageDb() {
             const topic = document.getElementById("msg-topic").value;
             const body = document.getElementById("msg-body").value.trim();
@@ -157,29 +160,35 @@
                 return;
             }
 
+            // «Жалоба» — только для темы про жалобу, всё остальное — «предложение/мнение»
+            const category = topic.indexOf("Нажаловаться") !== -1 ? "жалоба" : "предложение";
+            const authorName = contact || getVisitorName();
+
             btn.disabled = true;
             btn.textContent = "Отправляем...";
 
             try {
-                const res = await fetch(DB_URL + "/rest/v1/author_messages", {
+                const res = await fetch(DB_URL + "/rest/v1/site_feedback_book", {
                     method: "POST",
                     headers: {
                         "apikey": DB_KEY,
+                        "Authorization": "Bearer " + DB_KEY,
                         "Content-Type": "application/json",
                         "Prefer": "return=minimal"
                     },
                     body: JSON.stringify({
-                        visitor_id: getVisitorId(),
-                        topic: topic,
-                        message: body,
-                        contact: contact || getVisitorName()
+                        author_name: authorName,
+                        category: category,
+                        message: topic + "\n\n" + body
                     })
                 });
 
                 if (res.ok) {
-                    alert("Сообщение доставлено прямо в секретный архив автора! Спасибо 💖");
                     document.getElementById("msg-body").value = "";
-                    if (typeof logUserEvent === "function") logUserEvent("Отправил сообщение автору: " + topic);
+                    if (typeof logUserEvent === "function") logUserEvent("Написал в книгу жалоб: " + topic);
+                    if (confirm("Сообщение опубликовано в Книге жалоб и предложений! Спасибо 💖\nПерейти в книгу?")) {
+                        window.location.href = "feedback-book.html";
+                    }
                 } else {
                     alert("Не удалось отправить. Попробуй ещё раз.");
                 }
@@ -188,7 +197,7 @@
             }
 
             btn.disabled = false;
-            btn.textContent = "📩 Отправить на сайт";
+            btn.textContent = "📩 Отправить в книгу жалоб";
         }
 
         function sendAuthorMessageTg() {
