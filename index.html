@@ -59,6 +59,7 @@
         <a href="useful.html" class="nav-tab">🧰 Полезное</a>
         <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
         <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+        <a href="feedback-book.html" class="nav-tab">📖 Книга жалоб</a>
     </nav>
 </header>
 
@@ -414,7 +415,7 @@
 
     async function loadHomeThoughtSnippet() {
     try {
-        const res = await fetch("https://fpudfywdusuxptivtykg.supabase.co/rest/v1/author_messages?topic=eq.мысль_автора&order=created_at.desc&limit=1", {
+        const res = await fetch("https://fpudfywdusuxptivtykg.supabase.co/rest/v1/author_messages?visitor_id=eq.admin&order=created_at.desc&limit=1", {
             headers: { "apikey": "sb_publishable_bXjpOWUI8haiuK4o21rMQw_-vTD4I0z" }
         });
         const data = await res.json();
