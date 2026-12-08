@@ -68,10 +68,24 @@
 </head>
 <body>
     <header>
-        <div class="header-top">
-            <p style="font-size: 30px;">
+        <div class="header-top-row">
+            <p style="font-size: 30px; margin: 0;">
                 <a href="index.html" style="text-decoration: none; color: inherit;"><b>ProTestEr</b></a>
             </p>
+            <div class="track-player" id="track-player-widget">
+                <div class="track-selector-wrap">
+                    <button id="track-dropdown-btn" class="track-select-btn" title="Выбрать трек">
+                        🎵 <span id="track-name">Загрузка...</span> ▾
+                    </button>
+                    <ul id="track-list-dropdown" class="track-dropdown-menu" style="display: none;"></ul>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                    <button id="music-toggle-btn" class="music-btn">▶ Включить</button>
+                    <button id="music-stop-btn" class="music-btn stop-btn" title="Остановить и сбросить">⏹ Стоп</button>
+                    <button id="music-next-btn" class="music-btn" title="Следующий трек">⏭</button>
+                </div>
+                <audio id="daily-track"></audio>
+            </div>
         </div>
         <hr>
         <nav class="main-nav">
@@ -79,10 +93,11 @@
             <a href="random.html" class="nav-tab">🎲 Случайная случайность</a>
             <a href="antistress.html" class="nav-tab">🎈 Антистресс</a>
             <a href="scream.html" class="nav-tab">📢 Стена крика</a>
-            <a href="feedback-book.html" class="nav-tab active">📖 Книга жалоб</a>
+            <a href="probe.html" class="nav-tab">🕵️ Пробей себя</a>
             <a href="useful.html" class="nav-tab">🧰 Полезное</a>
             <a href="support.html" class="nav-tab">💖 Поддержка автора</a>
             <a href="author-thoughts.html" class="nav-tab">💡 Мысли автора</a>
+            <a href="feedback-book.html" class="nav-tab active">📖 Книга жалоб</a>
         </nav>
     </header>
 
