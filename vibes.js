@@ -11,9 +11,43 @@ const VIBE_TYPES = {
     holiday: { name: "🎈 Праздничный", particle: "🎈", count: 20 }
 };
 
+// Страница прохождения теста — без вайбов вообще
+function vibeIsTestPage() {
+    return document.body && (document.body.classList.contains("test-body") || /(^|\/)test\.html$/.test(location.pathname));
+}
+
+// Ищем место для селектора вайба в шапке (у разных страниц шапка разная)
+function vibeFindHost() {
+    let host = document.querySelector(".header-right");
+    if (host) return host;
+
+    const row = document.querySelector(".header-top-row") || document.querySelector(".header-top");
+    if (!row) return document.querySelector("header");
+
+    // Создаём .header-right рядом с плеером, чтобы раскладка шапки не поехала
+    host = document.createElement("div");
+    host.className = "header-right";
+    const player = row.querySelector(".track-player");
+    row.appendChild(host);
+    if (player) host.appendChild(player);
+    return host;
+}
+
+function vibeSafeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function vibeSafeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+}
+function vibeSafeRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+}
+
 function initVibes() {
-    // 1. Создаем контейнер в шапке, если его еще нет
-    const headerRight = document.querySelector(".header-right");
+    // На странице теста вайбы не используются
+    if (vibeIsTestPage()) return;
+
+    const headerRight = vibeFindHost();
     if (!headerRight) return;
 
     if (!document.getElementById("vibe-widget-box")) {
@@ -41,7 +75,8 @@ function initVibes() {
     }
 
     // 3. Восстанавливаем сохраненный вайб (по умолчанию "none")
-    const savedVibe = localStorage.getItem("protester_current_vibe") || "none";
+    let savedVibe = vibeSafeGet("protester_current_vibe") || "none";
+    if (!VIBE_TYPES[savedVibe]) savedVibe = "none";
     const selectEl = document.getElementById("vibe-selector");
     
     if (selectEl) {
@@ -54,10 +89,10 @@ function initVibes() {
             
             if (vibe === "none") {
                 // Если выбрали сброс — удаляем из памяти и отключаем
-                localStorage.removeItem("protester_current_vibe");
+                vibeSafeRemove("protester_current_vibe");
             } else {
                 // Иначе сохраняем выбор
-                localStorage.setItem("protester_current_vibe", vibe);
+                vibeSafeSet("protester_current_vibe", vibe);
             }
             
             applyVibe(vibe);
@@ -66,6 +101,7 @@ function initVibes() {
 }
 
 function applyVibe(vibeKey) {
+    if (vibeIsTestPage()) return;
     // 1. Очищаем все классы вайбов с тела страницы
     document.body.classList.remove("vibe-newyear", "vibe-glamour", "vibe-depressive", "vibe-fun", "vibe-holiday");
     
